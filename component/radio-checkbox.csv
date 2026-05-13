@@ -1,0 +1,224 @@
+Component Name,Section,Content
+Checkbox Element,Atom Layout,https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/0b04ee82-cb8f-490b-9b4b-457bb8b2570e/f9336b042cb9ecfe4b4967cc36332946.png?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1776921305&Signature=47hzprpc9ZFTh/HxWmcRW38hXdI=
+Checkbox Element,Props,"- className?: string
+- status?: ""Enable"" | ""Disable"" | ""Error"" (default: ""Enable"")
+- value?: ""Checked"" | ""Undesired"" | ""Unchecked"" (default: ""Checked"")"
+Checkbox Element,Variants,"- status=""Enable"": Orange border (#fcb034) when unchecked
+- status=""Disable"": Gray background (#e1e2e6), gray border
+- status=""Error"": Red border (#c60651), pink background (#ecacc4) when checked
+- value=""Checked"": Shows checkmark icon
+- value=""Undesired"": Shows minus/dash icon
+- value=""Unchecked"": Empty box"
+Checkbox Element,Code,"const imgVector = ""https://www.figma.com/api/mcp/asset/4dc731cc-e84d-489c-8bd9-53bd43541981"";
+const imgLine5445 = ""https://www.figma.com/api/mcp/asset/3c2257c3-47e3-4476-a5a7-92d838cbea0b"";
+
+type CheckboxElementProps = {
+  className?: string;
+  status?: ""Enable"" | ""Disable"" | ""Error"";
+  value?: ""Checked"" | ""Undesired"" | ""Unchecked"";
+};
+
+export default function CheckboxElement({ className, status = ""Enable"", value = ""Checked"" }: CheckboxElementProps) {
+  const isCheckedAndDisable = value === ""Checked"" && status === ""Disable"";
+  const isCheckedAndError = value === ""Checked"" && status === ""Error"";
+  const isUncheckedAndDisable = value === ""Unchecked"" && status === ""Disable"";
+  const isUncheckedAndError = value === ""Unchecked"" && status === ""Error"";
+  const isUncheckedAndEnable = value === ""Unchecked"" && status === ""Enable"";
+  const isUndesiredAndDisable = value === ""Undesired"" && status === ""Disable"";
+  const isUndesiredAndError = value === ""Undesired"" && status === ""Error"";
+
+  return (
+    <div className={className || `relative rounded-[4px] size-[16px] ${
+      isUncheckedAndDisable ? ""bg-[#e1e2e6] border border-[rgba(0,0,0,0.1)] border-solid"" :
+      isUncheckedAndError ? ""bg-[rgba(255,255,255,0.96)] border border-[#c60651] border-solid"" :
+      isUncheckedAndEnable ? ""bg-[rgba(255,255,255,0.96)] border border-[#fcb034] border-solid"" :
+      status === ""Disable"" && [""Undesired"", ""Checked""].includes(value) ? ""bg-[rgba(0,0,0,0.1)]"" :
+      status === ""Error"" && [""Checked"", ""Undesired""].includes(value) ? ""bg-[#ecacc4] border border-[#c60651] border-solid"" :
+      ""bg-[#fcb034]""
+    }`}>
+      {value === ""Checked"" && (
+        <div className={`absolute ${isCheckedAndError ? ""inset-[calc(31.25%-0.38px)_calc(25%-0.5px)_calc(34.38%-0.31px)_calc(25%-0.5px)]"" : ""bottom-[34.38%] left-1/4 right-1/4 top-[31.25%]""}`} data-name=""Vector"">
+          <div className=""absolute inset-[-18.18%_-12.5%]"">
+            <img alt="""" className=""block max-w-none size-full"" src={imgVector} />
+          </div>
+        </div>
+      )}
+      {value === ""Undesired"" && (
+        <div className={`absolute ${isUndesiredAndError ? ""inset-[calc(56.25%+0.13px)_calc(18.75%-0.63px)_calc(43.75%-0.13px)_calc(18.75%-0.63px)]"" : ""inset-[56.25%_18.75%_43.75%_18.75%]"`} data-name=""Line"">
+          <div className=""absolute inset-[-2px_0_0_0]"">
+            <img alt="""" className=""block max-w-none size-full"" src={imgLine5445} />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}"
+Checkbox+text,Atom Layout,https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/0b04ee82-cb8f-490b-9b4b-457bb8b2570e/a9d936d6f62c55ec1a79f7f430fd6251.png?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1776921305&Signature=+dHlSVPxJHq0zrDI12ABE6NYpJA=
+Checkbox+text,Props,"- className?: string
+- status?: ""Disable"" | ""Enable"" | ""Error"" (default: ""Enable"")
+- text?: string (default: ""{ส่ง approve}"")"
+Checkbox+text,Variants,"- status=""Enable"": Checkbox with black text (#212121)
+- status=""Disable"": Gray checkbox (#e1e2e6), gray text (#9da6ad)
+- status=""Error"": Red border checkbox (#c60651), black text"
+Checkbox+text,Code,"type CheckboxElementProps = {
+  className?: string;
+  status?: ""Enable"" | ""Disable"" | ""Error"";
+  value?: ""Unchecked"";
+};
+
+function CheckboxElement({ className, status = ""Enable"", value = ""Unchecked"" }: CheckboxElementProps) {
+  const isUncheckedAndDisable = value === ""Unchecked"" && status === ""Disable"";
+  const isUncheckedAndError = value === ""Unchecked"" && status === ""Error"";
+
+  return (
+    <div className={className || `border border-solid rounded-[4px] size-[16px] ${
+      isUncheckedAndDisable ? ""bg-[#e1e2e6] border-[rgba(0,0,0,0.1)]"" :
+      isUncheckedAndError ? ""bg-[rgba(255,255,255,0.96)] border-[#c60651]"" :
+      ""bg-[rgba(255,255,255,0.96)] border-[#fcb034]""
+    }`} />;
+  );
+}
+
+type CheckboxProps = {
+  className?: string;
+  status?: ""Disable"" | ""Enable"" | ""Error"";
+  text?: string;
+};
+
+export default function Checkbox({ className, status = ""Enable"", text = ""{ส่ง approve}"" }: CheckboxProps) {
+  const isDisable = status === ""Disable"";
+  const isError = status === ""Error"";
+
+  return (
+    <div className={className || ""content-stretch flex gap-[8px] items-center relative""}>
+      <CheckboxElement className={`border border-solid rounded-[4px] shrink-0 size-[16px] ${
+        isError ? ""bg-[rgba(255,255,255,0.96)] border-[#c60651]"" :
+        isDisable ? ""bg-[#e1e2e6] border-[rgba(0,0,0,0.1)]"" :
+        ""bg-[rgba(255,255,255,0.96)] border-[#fcb034]""
+      }`} status={isError ? ""Error"" : isDisable ? ""Disable"" : undefined} />
+      {[ ""Enable"", ""Error""].includes(status) && (
+        <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#212121] text-[14px] whitespace-nowrap"">
+          <p className=""leading-[1.45]"">{text}</p>
+        </div>
+      )}
+      {isDisable && (
+        <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#9da6ad] text-[14px] whitespace-nowrap"">
+          <p className=""leading-[1.45]"">{text}</p>
+        </div>
+      )}
+    </div>
+  );
+}"
+Radiobutton Element,Atom Layout,https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/0b04ee82-cb8f-490b-9b4b-457bb8b2570e/166ab6096a1528258eed4ba8239713ae.png?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1776921305&Signature=QgUBDD7A1dVDNVJQRw4fVmGXqN4=
+Radiobutton Element,Props,"- className?: string
+- checked?: boolean (default: true)
+- status?: ""Error"" | ""Enable"" | ""Disable"" (default: ""Enable"")"
+Radiobutton Element,Variants,"- checked=true: Shows internal circle
+- checked=false: Empty circle
+- status=""Enable"": Orange border (#fcb034) when unchecked
+- status=""Disable"": Gray colors
+- status=""Error"": Red border (#c60651)"
+Radiobutton Element,Code,"const imgCheckedTrueStatusEnable = ""https://www.figma.com/api/mcp/asset/d668de3b-3def-4a1d-b71c-46f9c7fb0c80"";
+const imgInternalCircle = ""https://www.figma.com/api/mcp/asset/5605d2df-353f-4f7c-bd55-45245021d0ab"";
+const imgCheckedTrueStatusDisable = ""https://www.figma.com/api/mcp/asset/410b5c27-2ae3-4fa6-b450-b922d4ba7beb"";
+const imgCheckedTrueStatusError = ""https://www.figma.com/api/mcp/asset/16c44a43-8bfb-4539-9435-15bde8818e61"";
+const imgCheckedFalseStatusEnable = ""https://www.figma.com/api/mcp/asset/74cd8671-351d-48d1-874a-9a3e5ffc158e"";
+const imgCheckedFalseStatusDisable = ""https://www.figma.com/api/mcp/asset/ad35d993-9a61-41bd-961d-ed92a430e02b"";
+const imgCheckedFalseStatusError = ""https://www.figma.com/api/mcp/asset/52697271-f7db-4fd5-98a0-ffa960bf3b63"";
+
+type RadiobuttonElementProps = {
+  className?: string;
+  checked?: boolean;
+  status?: ""Error"" | ""Enable"" | ""Disable"";
+};
+
+export default function RadiobuttonElement({ className, checked = true, status = ""Enable"" }: RadiobuttonElementProps) {
+  const isCheckedAndDisable = checked && status === ""Disable"";
+  const isCheckedAndError = checked && status === ""Error"";
+  const isNotCheckedAndDisable = !checked && status === ""Disable"";
+  const isNotCheckedAndEnable = !checked && status === ""Enable"";
+  const isNotCheckedAndError = !checked && status === ""Error"";
+
+  return (
+    <div className={className || ""relative size-[16px]"">
+      <img
+        alt=""""
+        className=""absolute block inset-0 max-w-none size-full""
+        src={
+          isNotCheckedAndError ? imgCheckedFalseStatusError :
+          isNotCheckedAndDisable ? imgCheckedFalseStatusDisable :
+          isNotCheckedAndEnable ? imgCheckedFalseStatusEnable :
+          isCheckedAndError ? imgCheckedTrueStatusError :
+          isCheckedAndDisable ? imgCheckedTrueStatusDisable :
+          imgCheckedTrueStatusEnable
+        }
+      />
+      {checked && (
+        <div className=""absolute inset-[31.25%]"" data-name=""Internal circle"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgInternalCircle} />
+        </div>
+      )}
+    </div>
+  );
+}"
+Radio+text,Atom Layout,https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/0b04ee82-cb8f-490b-9b4b-457bb8b2570e/9fb730a9d20623ee7693691a8e1f0935.png?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1776921305&Signature=HI3UsiaNSiWtcPm+ZUW3h0BqcL0=
+Radio+text,Props,"- className?: string
+- status?: ""Disable"" | ""Enable"" | ""Error"" (default: ""Enable"")
+- text?: string (default: ""{ส่ง approve}"")"
+Radio+text,Variants,"- status=""Enable"": Radio button with black text (#212121)
+- status=""Disable"": Gray radio button, gray text (#9da6ad)
+- status=""Error"": Red border radio button (#c60651), black text"
+Radio+text,Code,"type RadiobuttonElementProps = {
+  className?: string;
+  checked?: ""False"";
+  status?: ""Error"" | ""Enable"" | ""Disable"";
+};
+
+function RadiobuttonElement({ className, checked = ""False"", status = ""Enable"" }: RadiobuttonElementProps) {
+  const isFalseAndDisable = checked === ""False"" && status === ""Disable"";
+  const isFalseAndError = checked === ""False"" && status === ""Error"";
+
+  return (
+    <div className={className || ""relative size-[16px]"">
+      <img
+        alt=""""
+        className=""absolute block inset-0 max-w-none size-full""
+        src={
+          isFalseAndError ? ""https://www.figma.com/api/mcp/asset/40322f2e-74aa-4caa-b8d4-1c25230d2161"" :
+          isFalseAndDisable ? ""https://www.figma.com/api/mcp/asset/43d31578-2059-4272-b25a-41ea5145fbcf"" :
+          ""https://www.figma.com/api/mcp/asset/ea9f755f-95d6-42ce-8326-a59d989a7b97""
+        }
+      />
+    </div>
+  );
+}
+
+type RadioButtonProps = {
+  className?: string;
+  status?: ""Disable"" | ""Enable"" | ""Error"";
+  text?: string;
+};
+
+export default function RadioButton({ className, status = ""Enable"", text = ""{ส่ง approve}"" }: RadioButtonProps) {
+  const isDisable = status === ""Disable"";
+  const isError = status === ""Error"";
+
+  return (
+    <div className={className || ""content-stretch flex gap-[8px] items-center relative""}>
+      <RadiobuttonElement
+        className=""relative shrink-0 size-[16px]""
+        status={isError ? ""Error"" : isDisable ? ""Disable"" : undefined}
+      />
+      {[ ""Enable"", ""Error""].includes(status) && (
+        <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#212121] text-[14px] whitespace-nowrap"">
+          <p className=""leading-[1.45]"">{text}</p>
+        </div>
+      )}
+      {isDisable && (
+        <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#9da6ad] text-[14px] whitespace-nowrap"">
+          <p className=""leading-[1.45]"">{text}</p>
+        </div>
+      )}
+    </div>
+  );
+}"

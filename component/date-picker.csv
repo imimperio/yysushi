@@ -1,0 +1,263 @@
+Component Name,Section,Content,Props,Variants,Code
+Date element,Atom Layout,https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/b7ae518a-8962-4897-b054-560ef9b9fdb5/b3ced9257dbb806794db883455e5beab.png,"- className?: string
+- fontColor?: ""Black"" | ""Gray"" | ""Red"" (default: ""Black"")
+- range?: boolean (default: false)
+- select?: boolean (default: false)
+- day?: string (default: ""1"")","- Black, select=false: White background, black text (#212121)
+- Black, select=true: Orange/yellow background (#fcb034), white text
+- Gray, select=false: White background, gray text (#9da6ad)
+- Gray, select=true: Orange/yellow background (#fcb034), white text
+- Red, select=false: White background, red text (#c60651)
+- Red, select=true, not range: Light orange background (#fab86b), red text (#c60651)
+- Red, select=true, range: Light peach background (#fde7ce), red text (#c60651)","type DateProps = {
+  className?: string;
+  fontColor?: ""Black"" | ""Gray"" | ""Red"";
+  range?: boolean;
+  select?: boolean;
+  day?: string;
+};
+
+export default function Date({ className, fontColor = ""Black"", range = false, select = false, day = ""1"" }: DateProps) {
+  const isBlackAndSelect = fontColor === ""Black"" && select;
+  const isGray = fontColor === ""Gray"";
+  const isRed = fontColor === ""Red"";
+  const isRedAndSelect = isRed && select;
+  const isRedAndSelectAndRange = isRedAndSelect && range;
+
+  const bgColor = isRedAndSelectAndRange
+    ? ""bg-[#fde7ce]""
+    : isRedAndSelect
+      ? ""bg-[#fab86b]""
+      : isBlackAndSelect || (isGray && select)
+        ? ""bg-[#fcb034]""
+        : ""bg-white"";
+
+  const textColor = isRed && (!isRedAndSelectAndRange)
+    ? ""text-[#c60651]""
+    : isGray && !select
+      ? ""text-[#9da6ad]""
+      : isBlackAndSelect || (isGray && select)
+        ? ""text-white""
+        : ""text-[#212121]"";
+
+  return (
+    <div className={className || `content-stretch flex items-center justify-center overflow-clip p-[4px] relative w-[28px] ${bgColor} rounded-[4px]`}>
+      <div className={`flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[14px] text-center whitespace-nowrap ${textColor}`}>
+        <p className=""leading-[1.45]"">{day}</p>
+      </div>
+    </div>
+  );
+}"
+Weekday label,Atom Layout,,"- className?: string
+- day?: string (default: ""อา"")","- Default gray color (#5f6062)
+- Font: Sarabun Regular
+- Font size: 14px","export default function WeekdayLabel({ className, day = ""อา"" }: { className?: string; day?: string }) {
+  return (
+    <div className={`flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#5f6062] text-[14px] text-center whitespace-nowrap ${className || ''}`}>
+      <p className=""leading-[1.45]"">{day}</p>
+    </div>
+  );
+}"
+Navigation arrow,Atom Layout,,"- className?: string
+- direction?: ""left"" | ""right"" (default: ""right"")","- Left: Back button
+- Right: Next button
+- Size: 20x20px
+- Color: #212121","const imgLeft = ""https://www.figma.com/api/mcp/asset/0c399227-5368-4c9d-9a1a-bd0a36f03e58"";
+const imgRight = ""https://www.figma.com/api/mcp/asset/5b88a9ca-9c85-48b8-9b92-336f7abdd1b3"";
+
+export default function NavigationArrow({ className, direction = ""right"" }: { className?: string; direction?: ""left"" | ""right"" }) {
+  return (
+    <div className={`overflow-clip relative shrink-0 size-[20px] ${className || ''}`} data-name={direction === ""left"" ? ""Back"" : ""Next""}>
+      <div className={direction === ""left""
+        ? ""absolute bottom-1/4 flex items-center justify-center left-[31.63%] right-[37.5%] top-1/4""
+        : ""absolute bottom-1/4 left-[35.79%] right-[33.33%] top-1/4""
+      } style={{ containerType: ""size"" }}>
+        {direction === ""left"" ? (
+          <div className=""flex-none h-[100cqh] rotate-180 w-[100cqw]"">
+            <div className=""relative size-full"">
+              <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgLeft} />
+            </div>
+          </div>
+        ) : (
+          <div className=""relative size-full"">
+            <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgRight} />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}"
+Date picker header,Atom Layout,,"- className?: string
+- month?: string (default: ""กันยายน"")
+- year?: string (default: ""2569"")
+- onPrevious?: () => void
+- onNext?: () => void","- Contains left arrow, month/year text, right arrow
+- Width: 202px
+- Text: Sarabun ExtraBold, 14px, #212121","const imgLeft = ""https://www.figma.com/api/mcp/asset/0c399227-5368-4c9d-9a1a-bd0a36f03e58"";
+const imgRight = ""https://www.figma.com/api/mcp/asset/5b88a9ca-9c85-48b8-9b92-336f7abdd1b3"";
+
+export default function DatePickerHeader({ className, month = ""กันยายน"", year = ""2569"", onPrevious, onNext }: {
+  className?: string;
+  month?: string;
+  year?: string;
+  onPrevious?: () => void;
+  onNext?: () => void;
+}) {
+  return (
+    <div className={className || ""content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-[202px]""} data-name=""Header"">
+      <button onClick={onPrevious} className=""overflow-clip relative shrink-0 size-[20px]"" data-name=""Back"">
+        <div className=""absolute bottom-1/4 flex items-center justify-center left-[31.63%] right-[37.5%] top-1/4"" style={{ containerType: ""size"" }}>
+          <div className=""flex-none h-[100cqh] rotate-180 w-[100cqw]"">
+            <div className=""relative size-full"">
+              <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgLeft} />
+            </div>
+          </div>
+        </div>
+      </button>
+      <div className=""flex flex-col font-['Sarabun:ExtraBold',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#212121] text-[14px] whitespace-nowrap"">
+        <p className=""leading-[1.45]"">{month} {year}</p>
+      </div>
+      <button onClick={onNext} className=""overflow-clip relative shrink-0 size-[20px]"" data-name=""Next"">
+        <div className=""absolute bottom-1/4 left-[35.79%] right-[33.33%] top-1/4"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgRight} />
+        </div>
+      </button>
+    </div>
+  );
+}"
+Date picker calendar column,Atom Layout,,"- className?: string
+- weekday?: string
+- dates?: Array<{day: string, fontColor?: string, select?: boolean, range?: boolean}>","- 7 columns (Sun-Sat)
+- Each column contains weekday label + date cells
+- Gap between items: 4px","type DateItem = {
+  day: string;
+  fontColor?: ""Black"" | ""Gray"" | ""Red"";
+  select?: boolean;
+  range?: boolean;
+};
+
+export default function CalendarColumn({ className, weekday, dates = [] }: {
+  className?: string;
+  weekday?: string;
+  dates?: DateItem[];
+}) {
+  return (
+    <div className={`bg-white content-stretch flex flex-col gap-[4px] items-center justify-center overflow-clip relative shrink-0 ${className || ''}`}>
+      {weekday && (
+        <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#5f6062] text-[14px] text-center whitespace-nowrap"">
+          <p className=""leading-[1.45]"">{weekday}</p>
+        </div>
+      )}
+      {dates.map((date, index) => (
+        <Date
+          key={index}
+          day={date.day}
+          fontColor={date.fontColor || ""Black""}
+          select={date.select}
+          range={date.range}
+        />
+      ))}
+    </div>
+  );
+}"
+Date picker,Atom Layout,https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/b7ae518a-8962-4897-b054-560ef9b9fdb5/dbfd5994ecd74944c133bb7b02746d81.png,"- className?: string
+- month?: string (default: ""กันยายน"")
+- year?: string (default: ""2569"")
+- selectedDate?: string
+- onDateSelect?: (date: string) => void
+- onPreviousMonth?: () => void
+- onNextMonth?: () => void
+- calendarData?: {weekday: string, dates: Array<{day: string, fontColor?: string, select?: boolean, range?: boolean}>}[]","- White background
+- Border: 1px solid rgba(0,0,0,0.1)
+- Shadow: 0px 0px 8px 0px rgba(0,0,0,0.1)
+- Padding: 16px
+- Rounded: 4px
+- Thai calendar (Sunday start)","const imgLeft = ""https://www.figma.com/api/mcp/asset/0c399227-5368-4c9d-9a1a-bd0a36f03e58"";
+const imgRight = ""https://www.figma.com/api/mcp/asset/5b88a9ca-9c85-48b8-9b92-336f7abdd1b3"";
+
+type DateItem = {
+  day: string;
+  fontColor?: ""Black"" | ""Gray"" | ""Red"";
+  select?: boolean;
+  range?: boolean;
+};
+
+type CalendarColumn = {
+  weekday: string;
+  dates: DateItem[];
+};
+
+export default function DatePicker({ className, month = ""กันยายน"", year = ""2569"", selectedDate, onDateSelect, onPreviousMonth, onNextMonth, calendarData }: {
+  className?: string;
+  month?: string;
+  year?: string;
+  selectedDate?: string;
+  onDateSelect?: (date: string) => void;
+  onPreviousMonth?: () => void;
+  onNextMonth?: () => void;
+  calendarData?: CalendarColumn[];
+}) {
+  const defaultCalendarData: CalendarColumn[] = [
+    { weekday: ""อา"", dates: [{ day: ""30"", fontColor: ""Gray"" }, { day: ""6"", fontColor: ""Red"" }, { day: ""13"", fontColor: ""Red"" }, { day: ""20"", fontColor: ""Red"" }, { day: ""27"", fontColor: ""Red"" }] },
+    { weekday: ""จ"", dates: [{ day: ""31"", fontColor: ""Gray"" }, { day: ""7"" }, { day: ""14"" }, { day: ""21"" }, { day: ""28"" }] },
+    { weekday: ""อ"", dates: [{ day: ""1"" }, { day: ""8"" }, { day: ""15"" }, { day: ""22"" }, { day: ""29"" }] },
+    { weekday: ""พ"", dates: [{ day: ""2"" }, { day: ""9"" }, { day: ""16"" }, { day: ""23"" }, { day: ""30"" }] },
+    { weekday: ""พฤ"", dates: [{ day: ""3"" }, { day: ""10"" }, { day: ""17"" }, { day: ""24"" }, { day: ""1"", fontColor: ""Gray"" }] },
+    { weekday: ""ศ"", dates: [{ day: ""4"" }, { day: ""11"" }, { day: ""18"" }, { day: ""25"" }, { day: ""2"", fontColor: ""Gray"" }] },
+    { weekday: ""ส"", dates: [{ day: ""5"", fontColor: ""Red"" }, { day: ""12"", fontColor: ""Red"" }, { day: ""19"", fontColor: ""Red"" }, { day: ""26"", fontColor: ""Red"" }, { day: ""3"", fontColor: ""Gray"" }] },
+  ];
+
+  const data = calendarData || defaultCalendarData;
+
+  return (
+    <div className={className || ""bg-white border border-[rgba(0,0,0,0.1)] border-solid content-stretch flex flex-col gap-[16px] items-center overflow-clip p-[16px] relative rounded-[4px] shadow-[0px_0px_8px_0px_rgba(0,0,0,0.1)]""} data-name=""Date Picker"">
+      <div className=""content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-[202px]"" data-name=""Header"">
+        <button onClick={onPreviousMonth} className=""overflow-clip relative shrink-0 size-[20px]"" data-name=""Back"">
+          <div className=""absolute bottom-1/4 flex items-center justify-center left-[31.63%] right-[37.5%] top-1/4"" style={{ containerType: ""size"" }}>
+            <div className=""flex-none h-[100cqh] rotate-180 w-[100cqw]"">
+              <div className=""relative size-full"">
+                <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgLeft} />
+              </div>
+            </div>
+          </div>
+        </button>
+        <div className=""flex flex-col font-['Sarabun:ExtraBold',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#212121] text-[14px] whitespace-nowrap"">
+          <p className=""leading-[1.45]"">{month} {year}</p>
+        </div>
+        <button onClick={onNextMonth} className=""overflow-clip relative shrink-0 size-[20px]"" data-name=""Next"">
+          <div className=""absolute bottom-1/4 left-[35.79%] right-[33.33%] top-1/4"">
+            <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgRight} />
+          </div>
+        </button>
+      </div>
+      <div className=""content-stretch flex gap-px items-center relative shrink-0"" data-name=""Calendar"">
+        {data.map((col, index) => (
+          <div key={index} className=""bg-white content-stretch flex flex-col gap-[4px] items-center justify-center overflow-clip relative shrink-0"" data-name=""Col"">
+            <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#5f6062] text-[14px] text-center whitespace-nowrap"">
+              <p className=""leading-[1.45]"">{col.weekday}</p>
+            </div>
+            {col.dates.map((date, dateIndex) => (
+              <div
+                key={dateIndex}
+                className={`
+                  content-stretch flex items-center justify-center overflow-clip p-[4px] relative shrink-0 w-[28px]
+                  ${date.select && !date.range ? ""bg-[#fcb034] rounded-[4px]"" : ""bg-white rounded-[4px]""}
+                  ${date.select && date.range && date.fontColor === ""Red"" ? ""bg-[#fde7ce]"" : ""}
+                `}
+              >
+                <div className={`flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[14px] text-center whitespace-nowrap
+                  ${date.fontColor === ""Red"" && (!date.select || (date.select && !date.range)) ? ""text-[#c60651]"" : ""}
+                  ${date.fontColor === ""Gray"" && !date.select ? ""text-[#9da6ad]"" : ""}
+                  ${date.select && !date.range ? ""text-white"" : ""}
+                  ${!date.fontColor && !date.select ? ""text-[#212121]"" : ""}
+                `}>
+                  <p className=""leading-[1.45]"">{date.day}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}"

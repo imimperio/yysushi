@@ -1,0 +1,487 @@
+Component Name,Section,Content,Props,Variants,Code
+Inline Editor,Atom Layout,https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/3be221dc-8eac-40a6-9e2a-7002f88fdddc/85d845afff5fca8d6f12fc828f852ca1.png,"- className?: string","- Full toolbar with text formatting, block, media, and more sections
+- Border with rounded corners
+- Horizontal layout with grouped sections","const imgVector6 = ""https://www.figma.com/api/mcp/asset/847b2ab2-d20a-4d59-aad9-da3c52c0a323"";
+const imgVector7 = ""https://www.figma.com/api/mcp/asset/60622f25-bba2-42b9-b7cc-22d671987365"";
+const imgVector8 = ""https://www.figma.com/api/mcp/asset/c15c058c-9826-4ae8-b295-3296f8b5975b"";
+const imgVector9 = ""https://www.figma.com/api/mcp/asset/551bb890-6347-4550-a8c5-f5f53efbfed1"";
+const imgVector10 = ""https://www.figma.com/api/mcp/asset/507e555e-abb6-40fc-8653-dc275246430b"";
+const imgVector11 = ""https://www.figma.com/api/mcp/asset/1acf0485-758f-4cde-b17c-14946f679c37"";
+const imgVector12 = ""https://www.figma.com/api/mcp/asset/67b9b0c6-494d-451c-b435-ed0d5ea87ea8"";
+const imgIconsMiscPartsArrow = ""https://www.figma.com/api/mcp/asset/3a5e56df-6c16-4224-8c6f-e9b958d236d0"";
+const imgVector13 = ""https://www.figma.com/api/mcp/asset/2cc63c3a-553c-4148-aa5f-62742fe04ba7"";
+const imgVector14 = ""https://www.figma.com/api/mcp/asset/74e16c92-7d65-40f4-83a3-f56cd906c831"";
+const imgVector15 = ""https://www.figma.com/api/mcp/asset/4799c3f9-fe4f-4181-8c21-edfc3c09d74b"";
+const imgVector16 = ""https://www.figma.com/api/mcp/asset/5bd3dc79-661f-421e-bdbf-18b0f1784886"";
+const imgVector = ""https://www.figma.com/api/mcp/asset/bbcc64c7-e1c0-4b94-95e6-845482d2644e"";
+const imgVector1 = ""https://www.figma.com/api/mcp/asset/713e8c61-3f0a-46fe-b321-cd34b3ebb29f"";
+const imgVector2 = ""https://www.figma.com/api/mcp/asset/e4235c09-c324-44b7-b337-0e7b1ea912b6"";
+const imgVector3 = ""https://www.figma.com/api/mcp/asset/694310fe-52ad-4044-9e14-6dfd9cd145eb"";
+const imgVector4 = ""https://www.figma.com/api/mcp/asset/967fe16d-6f21-488d-81d8-92322b7a2df6"";
+const imgFrame = ""https://www.figma.com/api/mcp/asset/316c8ec7-dcd8-4d2a-ace4-100681f005ee"";
+const imgFrame1 = ""https://www.figma.com/api/mcp/asset/c158a5f9-511d-4d11-929e-dfd2ff0aac11"";
+const imgVector5 = ""https://www.figma.com/api/mcp/asset/4fe65fe4-d7d2-4a15-88fe-b593826de283"";
+const imgVector17 = ""https://www.figma.com/api/mcp/asset/886f8974-5330-43b1-854d-3158664459fe"";
+
+type InlineEditorProps = {
+  className?: string;
+};
+
+export default function InlineEditor({ className }: InlineEditorProps) {
+  return (
+    <div className={className || ""border border-[rgba(0,0,0,0.1)] border-solid content-stretch flex gap-[40px] items-center overflow-clip px-[16px] py-[8px] relative rounded-[4px] w-[957px]""} data-name=""Inline Editor"">
+      <div className=""content-stretch flex gap-[20px] items-start relative shrink-0"" data-name=""Text"">
+        <div className=""overflow-clip relative shrink-0 size-[24px]"" data-name=""Icons / Formatting / bold"">
+          <div className=""absolute inset-[20.83%_27.71%]"" data-name=""Vector"">
+            <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector6} />
+          </div>
+        </div>
+        <div className=""overflow-clip relative shrink-0 size-[24px]"" data-name=""Icons / Formatting / italic"">
+          <div className=""absolute inset-[20.83%_39.83%]"" data-name=""Vector"">
+            <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector7} />
+          </div>
+        </div>
+        <div className=""overflow-clip relative shrink-0 size-[24px]"" data-name=""Icons / Formatting / underline"">
+          <div className=""absolute inset-[20.83%_20.83%_8.33%_20.83%]"" data-name=""Vector"">
+            <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector8} />
+          </div>
+        </div>
+        <div className=""overflow-clip relative shrink-0 size-[24px]"" data-name=""Icons / Formatting / strikeThrough"">
+          <div className=""absolute inset-[20.81%_12.5%]"" data-name=""Vector"">
+            <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector9} />
+          </div>
+        </div>
+        <div className=""overflow-clip relative shrink-0 size-[24px]"" data-name=""Icons / Formatting / backgroundColor"">
+          <div className=""absolute inset-[18.74%_11.64%_18.75%_11.64%]"" data-name=""Vector"">
+            <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector10} />
+          </div>
+        </div>
+        <div className=""overflow-clip relative shrink-0 size-[24px]"" data-name=""Icons / Formatting / textColor"">
+          <div className=""absolute inset-[20.83%_21.25%_2.11%_21.25%]"" data-name=""Vector"">
+            <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector11} />
+          </div>
+        </div>
+        <div className=""overflow-clip relative shrink-0 size-[24px]"" data-name=""Icons / Formatting / fontSize"">
+          <div className=""absolute inset-[20.83%_7.29%]"" data-name=""Vector"">
+            <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector5} />
+          </div>
+        </div>
+      </div>
+      <div className=""content-stretch flex gap-[20px] items-start relative shrink-0"" data-name=""Block"">
+        <div className=""content-stretch flex items-center relative shrink-0"" data-name=""Icons / Misc Parts / Icons / Dropdown"">
+          <div className=""overflow-clip relative shrink-0 size-[24px]"" data-name=""Icons / Paragraph / alignLeft"">
+            <div className=""absolute bottom-1/4 left-[12.5%] right-[12.5%] top-1/4"" data-name=""Vector"">
+              <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector12} />
+            </div>
+          </div>
+          <div className=""h-[5px] relative shrink-0 w-[8px]"" data-name=""Icons / Misc Parts / Arrow ↓"">
+            <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconsMiscPartsArrow} />
+          </div>
+        </div>
+        <div className=""content-stretch flex items-center relative shrink-0"" data-name=""Icons / Misc Parts / Icons / Dropdown"">
+          <div className=""overflow-clip relative shrink-0 size-[24px]"" data-name=""Icons / Paragraph / orderedList"">
+            <div className=""absolute inset-[20.83%_10.42%]"" data-name=""Vector"">
+              <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector13} />
+            </div>
+          </div>
+          <div className=""h-[5px] relative shrink-0 w-[8px]"" data-name=""Icons / Misc Parts / Arrow ↓"">
+            <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconsMiscPartsArrow} />
+          </div>
+        </div>
+        <div className=""content-stretch flex items-center relative shrink-0 w-[35px]"" data-name=""Icons / Misc Parts / Icons / Dropdown"">
+          <div className=""overflow-clip relative shrink-0 size-[24px]"" data-name=""Icons / Paragraph / unorderedList"">
+            <div className=""absolute inset-[22.92%_10.42%]"" data-name=""Vector"">
+              <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector14} />
+            </div>
+          </div>
+          <div className=""h-[5px] relative shrink-0 w-[8px]"" data-name=""Icons / Misc Parts / Arrow ↓"">
+            <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconsMiscPartsArrow} />
+          </div>
+        </div>
+        <div className=""overflow-clip relative shrink-0 size-[24px]"" data-name=""Icons / Paragraph / indent"">
+          <div className=""absolute inset-[20.83%_12.5%]"" data-name=""Vector"">
+            <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector15} />
+          </div>
+        </div>
+        <div className=""opacity-25 overflow-clip relative shrink-0 size-[24px]"" data-name=""Icons / Paragraph / outdent"">
+          <div className=""absolute inset-[20.83%_12.5%]"" data-name=""Vector"">
+            <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector16} />
+          </div>
+        </div>
+      </div>
+      <div className=""content-stretch flex gap-[20px] items-start relative shrink-0"" data-name=""Media"">
+        <div className=""content-stretch flex gap-[5px] h-[24px] items-start relative shrink-0"" data-name=""Frame"">
+          <div className=""h-[24px] relative shrink-0 w-[20px]"" data-name=""Frame"">
+            <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgFrame} />
+          </div>
+          <div className=""h-[24px] relative shrink-0 w-[10px]"" data-name=""Frame"">
+            <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgFrame1} />
+          </div>
+        </div>
+        <div className=""overflow-clip relative shrink-0 size-[24px]"" data-name=""Icons / Content / insertImage"">
+          <div className=""absolute inset-[16.67%_8.33%]"" data-name=""Vector"">
+            <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector4} />
+          </div>
+        </div>
+        <div className=""overflow-clip relative shrink-0 size-[24px]"" data-name=""Icons / Content / insertLink"">
+          <div className=""absolute inset-[29.17%_8.33%]"" data-name=""Vector"">
+            <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector3} />
+          </div>
+        </div>
+        <div className=""overflow-clip relative shrink-0 size-[24px]"" data-name=""Icons / Content / insertFile"">
+          <div className=""absolute inset-[12.5%_20.83%]"" data-name=""Vector"">
+            <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector2} />
+          </div>
+        </div>
+      </div>
+      <div className=""content-stretch flex flex-[1_0_0] gap-[24px] items-start justify-end min-w-px relative rounded-tl-[4px] rounded-tr-[4px]"" data-name=""More"">
+        <div className=""opacity-25 overflow-clip relative shrink-0 size-[24px]"" data-name=""Icons / Arrows / undo"">
+          <div className=""absolute inset-[35.42%_12.08%_35.42%_12.5%]"" data-name=""Vector"">
+            <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector1} />
+          </div>
+        </div>
+        <div className=""opacity-25 overflow-clip relative shrink-0 size-[24px]"" data-name=""Icons / Arrows / redo"">
+          <div className=""absolute inset-[35.42%_12.5%]"" data-name=""Vector"">
+            <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector} />
+          </div>
+        </div>
+        <div className=""content-stretch flex gap-[6px] items-center relative shrink-0"" data-name=""Delete"">
+          <div className=""relative shrink-0 size-[20px]"" data-name=""Delete"">
+            <div className=""absolute inset-[12.5%_20.83%]"" data-name=""Vector"">
+              <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector17} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}"
+Icons Formatting Bold,Atom Layout,,"- className?: string
+- active?: boolean (default: false)","- active=false: Default state
+- active=true: Active/highlighted state (border/background change)","const imgVector6 = ""https://www.figma.com/api/mcp/asset/847b2ab2-d20a-4d59-aad9-da3c52c0a323"";
+
+type BoldIconProps = {
+  className?: string;
+  active?: boolean;
+};
+
+export default function BoldIcon({ className, active = false }: BoldIconProps) {
+  return (
+    <div className={className || ""overflow-clip relative shrink-0 size-[24px]""} data-name=""Icons / Formatting / bold"">
+      <div className=""absolute inset-[20.83%_27.71%]"" data-name=""Vector"">
+        <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector6} />
+      </div>
+    </div>
+  );
+}"
+Icons Formatting Italic,Atom Layout,,"- className?: string
+- active?: boolean (default: false)","- active=false: Default state
+- active=true: Active/highlighted state","const imgVector7 = ""https://www.figma.com/api/mcp/asset/60622f25-bba2-42b9-b7cc-22d671987365"";
+
+type ItalicIconProps = {
+  className?: string;
+  active?: boolean;
+};
+
+export default function ItalicIcon({ className, active = false }: ItalicIconProps) {
+  return (
+    <div className={className || ""overflow-clip relative shrink-0 size-[24px]""} data-name=""Icons / Formatting / italic"">
+      <div className=""absolute inset-[20.83%_39.83%]"" data-name=""Vector"">
+        <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector7} />
+      </div>
+    </div>
+  );
+}"
+Icons Formatting Underline,Atom Layout,,"- className?: string
+- active?: boolean (default: false)","- active=false: Default state
+- active=true: Active/highlighted state","const imgVector8 = ""https://www.figma.com/api/mcp/asset/c15c058c-9826-4ae8-b295-3296f8b5975b"";
+
+type UnderlineIconProps = {
+  className?: string;
+  active?: boolean;
+};
+
+export default function UnderlineIcon({ className, active = false }: UnderlineIconProps) {
+  return (
+    <div className={className || ""overflow-clip relative shrink-0 size-[24px]""} data-name=""Icons / Formatting / underline"">
+      <div className=""absolute inset-[20.83%_20.83%_8.33%_20.83%]"" data-name=""Vector"">
+        <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector8} />
+      </div>
+    </div>
+  );
+}"
+Icons Formatting StrikeThrough,Atom Layout,,"- className?: string
+- active?: boolean (default: false)","- active=false: Default state
+- active=true: Active/highlighted state","const imgVector9 = ""https://www.figma.com/api/mcp/asset/551bb890-6347-4550-a8c5-f5f53efbfed1"";
+
+type StrikeThroughIconProps = {
+  className?: string;
+  active?: boolean;
+};
+
+export default function StrikeThroughIcon({ className, active = false }: StrikeThroughIconProps) {
+  return (
+    <div className={className || ""overflow-clip relative shrink-0 size-[24px]""} data-name=""Icons / Formatting / strikeThrough"">
+      <div className=""absolute inset-[20.81%_12.5%]"" data-name=""Vector"">
+        <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector9} />
+      </div>
+    </div>
+  );
+}"
+Icons Formatting BackgroundColor,Atom Layout,,"- className?: string
+- active?: boolean (default: false)","- active=false: Default state
+- active=true: Active/highlighted state","const imgVector10 = ""https://www.figma.com/api/mcp/asset/507e555e-abb6-40fc-8653-dc275246430b"";
+
+type BackgroundColorIconProps = {
+  className?: string;
+  active?: boolean;
+};
+
+export default function BackgroundColorIcon({ className, active = false }: BackgroundColorIconProps) {
+  return (
+    <div className={className || ""overflow-clip relative shrink-0 size-[24px]""} data-name=""Icons / Formatting / backgroundColor"">
+      <div className=""absolute inset-[18.74%_11.64%_18.75%_11.64%]"" data-name=""Vector"">
+        <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector10} />
+      </div>
+    </div>
+  );
+}"
+Icons Formatting TextColor,Atom Layout,,"- className?: string
+- active?: boolean (default: false)","- active=false: Default state
+- active=true: Active/highlighted state","const imgVector11 = ""https://www.figma.com/api/mcp/asset/1acf0485-758f-4cde-b17c-14946f679c37"";
+
+type TextColorIconProps = {
+  className?: string;
+  active?: boolean;
+};
+
+export default function TextColorIcon({ className, active = false }: TextColorIconProps) {
+  return (
+    <div className={className || ""overflow-clip relative shrink-0 size-[24px]""} data-name=""Icons / Formatting / textColor"">
+      <div className=""absolute inset-[20.83%_21.25%_2.11%_21.25%]"" data-name=""Vector"">
+        <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector11} />
+      </div>
+    </div>
+  );
+}"
+Icons Formatting FontSize,Atom Layout,,"- className?: string","- Default font size selection icon","const imgVector5 = ""https://www.figma.com/api/mcp/asset/4fe65fe4-d7d2-4a15-88fe-b593826de283"";
+
+type FontSizeIconProps = {
+  className?: string;
+};
+
+export default function FontSizeIcon({ className }: FontSizeIconProps) {
+  return (
+    <div className={className || ""overflow-clip relative shrink-0 size-[24px]""} data-name=""Icons / Formatting / fontSize"">
+      <div className=""absolute inset-[20.83%_7.29%]"" data-name=""Vector"">
+        <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector5} />
+      </div>
+    </div>
+  );
+}"
+Icons Paragraph AlignLeft,Atom Layout,,"- className?: string","- Text alignment: left icon","const imgVector12 = ""https://www.figma.com/api/mcp/asset/67b9b0c6-494d-451c-b435-ed0d5ea87ea8"";
+
+type AlignLeftIconProps = {
+  className?: string;
+};
+
+export default function AlignLeftIcon({ className }: AlignLeftIconProps) {
+  return (
+    <div className={className || ""overflow-clip relative shrink-0 size-[24px]""} data-name=""Icons / Paragraph / alignLeft"">
+      <div className=""absolute bottom-1/4 left-[12.5%] right-[12.5%] top-1/4"" data-name=""Vector"">
+        <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector12} />
+      </div>
+    </div>
+  );
+}"
+Icons Paragraph OrderedList,Atom Layout,,"- className?: string","- Ordered/numbered list icon","const imgVector13 = ""https://www.figma.com/api/mcp/asset/2cc63c3a-553c-4148-aa5f-62742fe04ba7"";
+
+type OrderedListIconProps = {
+  className?: string;
+};
+
+export default function OrderedListIcon({ className }: OrderedListIconProps) {
+  return (
+    <div className={className || ""overflow-clip relative shrink-0 size-[24px]""} data-name=""Icons / Paragraph / orderedList"">
+      <div className=""absolute inset-[20.83%_10.42%]"" data-name=""Vector"">
+        <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector13} />
+      </div>
+    </div>
+  );
+}"
+Icons Paragraph UnorderedList,Atom Layout,,"- className?: string","- Unordered/bullet list icon","const imgVector14 = ""https://www.figma.com/api/mcp/asset/74e16c92-7d65-40f4-83a3-f56cd906c831"";
+
+type UnorderedListIconProps = {
+  className?: string;
+};
+
+export default function UnorderedListIcon({ className }: UnorderedListIconProps) {
+  return (
+    <div className={className || ""overflow-clip relative shrink-0 size-[24px]""} data-name=""Icons / Paragraph / unorderedList"">
+      <div className=""absolute inset-[22.92%_10.42%]"" data-name=""Vector"">
+        <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector14} />
+      </div>
+    </div>
+  );
+}"
+Icons Paragraph Indent,Atom Layout,,"- className?: string","- Increase indent icon","const imgVector15 = ""https://www.figma.com/api/mcp/asset/4799c3f9-fe4f-4181-8c21-edfc3c09d74b"";
+
+type IndentIconProps = {
+  className?: string;
+};
+
+export default function IndentIcon({ className }: IndentIconProps) {
+  return (
+    <div className={className || ""overflow-clip relative shrink-0 size-[24px]""} data-name=""Icons / Paragraph / indent"">
+      <div className=""absolute inset-[20.83%_12.5%]"" data-name=""Vector"">
+        <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector15} />
+      </div>
+    </div>
+  );
+}"
+Icons Paragraph Outdent,Atom Layout,,"- className?: string
+- disabled?: boolean (default: true)","- disabled=true: Grayed out, not clickable (opacity: 0.25)
+- disabled=false: Active state","const imgVector16 = ""https://www.figma.com/api/mcp/asset/5bd3dc79-661f-421e-bdbf-18b0f1784886"";
+
+type OutdentIconProps = {
+  className?: string;
+  disabled?: boolean;
+};
+
+export default function OutdentIcon({ className, disabled = true }: OutdentIconProps) {
+  return (
+    <div className={(className || ""overflow-clip relative shrink-0 size-[24px]"") + (disabled ? "" opacity-25"" : """")} data-name=""Icons / Paragraph / outdent"">
+      <div className=""absolute inset-[20.83%_12.5%]"" data-name=""Vector"">
+        <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector16} />
+      </div>
+    </div>
+  );
+}"
+Icons Content InsertImage,Atom Layout,,"- className?: string","- Insert image icon","const imgVector4 = ""https://www.figma.com/api/mcp/asset/967fe16d-6f21-488d-81d8-92322b7a2df6"";
+
+type InsertImageIconProps = {
+  className?: string;
+};
+
+export default function InsertImageIcon({ className }: InsertImageIconProps) {
+  return (
+    <div className={className || ""overflow-clip relative shrink-0 size-[24px]""} data-name=""Icons / Content / insertImage"">
+      <div className=""absolute inset-[16.67%_8.33%]"" data-name=""Vector"">
+        <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector4} />
+      </div>
+    </div>
+  );
+}"
+Icons Content InsertLink,Atom Layout,,"- className?: string","- Insert link icon","const imgVector3 = ""https://www.figma.com/api/mcp/asset/694310fe-52ad-4044-9e14-6dfd9cd145eb"";
+
+type InsertLinkIconProps = {
+  className?: string;
+};
+
+export default function InsertLinkIcon({ className }: InsertLinkIconProps) {
+  return (
+    <div className={className || ""overflow-clip relative shrink-0 size-[24px]""} data-name=""Icons / Content / insertLink"">
+      <div className=""absolute inset-[29.17%_8.33%]"" data-name=""Vector"">
+        <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector3} />
+      </div>
+    </div>
+  );
+}"
+Icons Content InsertFile,Atom Layout,,"- className?: string","- Insert file icon","const imgVector2 = ""https://www.figma.com/api/mcp/asset/e4235c09-c324-44b7-b337-0e7b1ea912b6"";
+
+type InsertFileIconProps = {
+  className?: string;
+};
+
+export default function InsertFileIcon({ className }: InsertFileIconProps) {
+  return (
+    <div className={className || ""overflow-clip relative shrink-0 size-[24px]""} data-name=""Icons / Content / insertFile"">
+      <div className=""absolute inset-[12.5%_20.83%]"" data-name=""Vector"">
+        <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector2} />
+      </div>
+    </div>
+  );
+}"
+Icons Arrows Redo,Atom Layout,,"- className?: string
+- disabled?: boolean (default: true)","- disabled=true: Grayed out, not clickable (opacity: 0.25)
+- disabled=false: Active redo state","const imgVector = ""https://www.figma.com/api/mcp/asset/bbcc64c7-e1c0-4b94-95e6-845482d2644e"";
+
+type RedoIconProps = {
+  className?: string;
+  disabled?: boolean;
+};
+
+export default function RedoIcon({ className, disabled = true }: RedoIconProps) {
+  return (
+    <div className={(className || ""overflow-clip relative shrink-0 size-[24px]"") + (disabled ? "" opacity-25"" : """")} data-name=""Icons / Arrows / redo"">
+      <div className=""absolute inset-[35.42%_12.5%]"" data-name=""Vector"">
+        <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector} />
+      </div>
+    </div>
+  );
+}"
+Icons Arrows Undo,Atom Layout,,"- className?: string
+- disabled?: boolean (default: true)","- disabled=true: Grayed out, not clickable (opacity: 0.25)
+- disabled=false: Active undo state","const imgVector1 = ""https://www.figma.com/api/mcp/asset/713e8c61-3f0a-46fe-b321-cd34b3ebb29f"";
+
+type UndoIconProps = {
+  className?: string;
+  disabled?: boolean;
+};
+
+export default function UndoIcon({ className, disabled = true }: UndoIconProps) {
+  return (
+    <div className={(className || ""overflow-clip relative shrink-0 size-[24px]"") + (disabled ? "" opacity-25"" : """")} data-name=""Icons / Arrows / undo"">
+      <div className=""absolute inset-[35.42%_12.08%_35.42%_12.5%]"" data-name=""Vector"">
+        <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector1} />
+      </div>
+    </div>
+  );
+}"
+Icons Delete,Atom Layout,,"- className?: string","- Delete/trash icon","const imgVector17 = ""https://www.figma.com/api/mcp/asset/886f8974-5330-43b1-854d-3158664459fe"";
+
+type DeleteIconProps = {
+  className?: string;
+};
+
+export default function DeleteIcon({ className }: DeleteIconProps) {
+  return (
+    <div className={className || ""relative shrink-0 size-[20px]""} data-name=""Delete"">
+      <div className=""absolute inset-[12.5%_20.83%]"" data-name=""Vector"">
+        <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector17} />
+      </div>
+    </div>
+  );
+}"
+Icons Alignment Frame,Atom Layout,,"- className?: string","- Text alignment dropdown frame component","const imgFrame = ""https://www.figma.com/api/mcp/asset/316c8ec7-dcd8-4d2a-ace4-100681f005ee"";
+const imgFrame1 = ""https://www.figma.com/api/mcp/asset/c158a5f9-511d-4d11-929e-dfd2ff0aac11"";
+
+type AlignmentFrameProps = {
+  className?: string;
+};
+
+export default function AlignmentFrame({ className }: AlignmentFrameProps) {
+  return (
+    <div className={className || ""content-stretch flex gap-[5px] h-[24px] items-start relative shrink-0""} data-name=""Frame"">
+      <div className=""h-[24px] relative shrink-0 w-[20px]"" data-name=""Frame"">
+        <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgFrame} />
+      </div>
+      <div className=""h-[24px] relative shrink-0 w-[10px]"" data-name=""Frame"">
+        <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgFrame1} />
+      </div>
+    </div>
+  );
+}"
+Icons Misc Parts Arrow,Atom Layout,,"- className?: string","- Dropdown arrow icon (points down)","const imgIconsMiscPartsArrow = ""https://www.figma.com/api/mcp/asset/3a5e56df-6c16-4224-8c6f-e9b958d236d0"";
+
+type DropdownArrowProps = {
+  className?: string;
+};
+
+export default function DropdownArrow({ className }: DropdownArrowProps) {
+  return (
+    <div className={className || ""h-[5px] relative shrink-0 w-[8px]""} data-name=""Icons / Misc Parts / Arrow ↓"">
+      <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconsMiscPartsArrow} />
+    </div>
+  );
+}"

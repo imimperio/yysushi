@@ -1,0 +1,39 @@
+Component Name,Section,Content
+FileChip,Atom Layout,https://www.figma.com/api/mcp/asset/63c4c978-7014-4935-947e-c0fd91672181
+FileChip,Props,"- className?: string
+- name: string (file name to display)
+- iconUrl: string (custom file icon URL)
+- showRemove?: boolean (show close/remove button, default: true)
+- onRemove?: () => void (callback when remove button clicked)"
+FileChip,Variants,"- showRemove=true: Shows file icon, name, and close button
+- showRemove=false: Shows file icon and name only (no close button)
+- Background: bg-[#f2fafc]
+- Text color: text-[#00a7cc]
+- Rounded: rounded-[4px]"
+FileChip,Code,"const imgCloseOrReject = ""https://www.figma.com/api/mcp/asset/0dddce97-e087-4706-9e77-f73b6806284b"";
+
+type FileChipProps = {
+  className?: string;
+  name: string;
+  iconUrl: string;
+  showRemove?: boolean;
+  onRemove?: () => void;
+};
+
+export default function FileChip({ className, name, iconUrl, showRemove = true, onRemove }: FileChipProps) {
+  return (
+    <div className={className || ""bg-[#f2fafc] content-stretch flex gap-[9px] items-center px-[8px] py-[4px] relative rounded-[4px] shrink-0""}>
+      <div className=""relative shrink-0 size-[16px]"" data-name=""icon"">
+        <img alt="""" className=""absolute inset-0 max-w-none object-cover pointer-events-none size-full"" src={iconUrl} />
+      </div>
+      <p className=""font-['Sarabun:Regular',sans-serif] leading-[1.45] not-italic relative shrink-0 text-[#00a7cc] text-[14px] whitespace-nowrap"">
+        {name}
+      </p>
+      {showRemove && (
+        <div className=""relative shrink-0 size-[16px] cursor-pointer"" data-name=""Close-or-Reject"" onClick={onRemove}>
+          <img alt=""Remove"" className=""absolute block inset-0 max-w-none size-full"" src={imgCloseOrReject} />
+        </div>
+      )}
+    </div>
+  );
+}"

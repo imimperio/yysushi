@@ -1,0 +1,100 @@
+Component Name,Section,Content,Props,Variants,Code
+Notification,Atom Layout,https://www.figma.com/api/mcp/asset/a09d7d9f-9819-4339-85d9-d8e0d3843468,"- className?: string
+- count?: number (default: 0)","- count=0: Without badge count
+- count>0: With badge count (red background #c60651)","const imgVector = ""https://www.figma.com/api/mcp/asset/3a0a58da-e2d5-4b0a-9e76-43212ae544de"";
+
+type NotificationProps = {
+  className?: string;
+  count?: number;
+};
+
+export default function Notification({ className, count = 0 }: NotificationProps) {
+  const showBadge = count > 0;
+  return (
+    <div className={className || ""relative rounded-[12px] size-[28px]""} data-name=""Notification"">
+      <div className=""absolute left-0 size-[28px] top-0"" data-name=""Notification"">
+        <div className=""absolute inset-[9.38%_16.67%]"" data-name=""Vector"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector} />
+        </div>
+      </div>
+      {showBadge && (
+        <div className=""absolute left-[15px] size-[12px] top-[4px]"" data-name=""Big Status"">
+          <div className=""absolute bg-[#c60651] content-stretch flex flex-col items-center justify-center left-0 min-w-[12px] px-[2px] rounded-[10px] top-0"" data-name=""Count"">
+            <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[8px] text-center text-white w-full"">
+              <p className=""leading-[1.45]"">{count > 99 ? '99+' : count}</p>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}"
+SMD Notification,Atom Layout,https://www.figma.com/api/mcp/asset/b9c3e2f1-4d8a-4976-9a7b-2c3d4e5f6a7b,"- className?: string
+- statuses?: Array<{type: 'WIP' | 'remind'}>","- statuses=[]: Without status indicators
+- statuses with items: Shows stacked status dots
+- Status colors: WIP (blue/gray), remind (red with exclamation)","const imgVector = ""https://www.figma.com/api/mcp/asset/f7d2cb43-be46-44e0-a09a-24de8d20964d"";
+const imgStatusWip = ""https://www.figma.com/api/mcp/asset/3b1f2163-e580-4dc2-b3f4-7f7cb0055cbe"";
+const imgStatusRemind = ""https://www.figma.com/api/mcp/asset/34340e39-41bf-4307-8ac3-c07028018366"";
+const imgExclamation = ""https://www.figma.com/api/mcp/asset/a13fe19d-ecc4-40e4-9938-fa006ca22ffd"";
+const imgEllipse291 = ""https://www.figma.com/api/mcp/asset/19a1e2dd-7fe9-4978-bc82-2037bbeb01b5"";
+const imgVector1 = ""https://www.figma.com/api/mcp/asset/94a8e3c0-fb0d-4f70-88f2-63eec49c7c2a"";
+
+type StatusType = 'WIP' | 'remind';
+
+type StatusItem = {
+  type: StatusType;
+};
+
+type SmdNotificationProps = {
+  className?: string;
+  statuses?: StatusItem[];
+};
+
+function Status({ type }: { type: StatusType }) {
+  const isRemind = type === ""remind"";
+  return (
+    <div className={`relative size-[8px] ${isRemind ? ""overflow-clip"" : """"}`}>
+      <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={isRemind ? imgStatusRemind : imgStatusWip} />
+      {isRemind && (
+        <div className=""absolute inset-[20.42%_42.52%_20.42%_42.6%]"" data-name=""exclamation"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgExclamation} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function SmdNotification({ className, statuses = [] }: SmdNotificationProps) {
+  const defaultStatuses: StatusItem[] = [
+    { type: 'WIP' },
+    { type: 'remind' },
+    { type: 'WIP' }
+  ];
+
+  const statusList = statuses.length > 0 ? statuses : defaultStatuses;
+
+  return (
+    <div className={className || ""relative rounded-[12px] size-[28px]""} data-name=""SMD_Notification"">
+      <div className=""absolute left-0 size-[28px] top-0"" data-name=""Notification"">
+        <div className=""absolute inset-[9.38%_16.67%]"" data-name=""Vector"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector} />
+        </div>
+      </div>
+      {statusList.length > 0 && (
+        <div className=""absolute content-stretch flex flex-col gap-[2px] items-center justify-end left-[20px] rounded-[30px] top-0"" data-name=""Alert"">
+          <div className=""overflow-clip relative shrink-0 size-[8px]"" data-name=""Status"">
+            <div className=""absolute inset-[0_0.1%_0_0]"">
+              <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgEllipse291} />
+            </div>
+            <div className=""absolute inset-[18.03%_28.65%_20.68%_28.65%]"" data-name=""Vector"">
+              <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector1} />
+            </div>
+          </div>
+          {statusList.map((status, index) => (
+            <Status key={index} type={status.type} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}"

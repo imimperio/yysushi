@@ -1,0 +1,70 @@
+/* ============================================
+   TIME PICKER COMPONENTS
+   ============================================ */
+
+.time-element {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-4);
+  border-radius: var(--radius-md);
+  width: 40px;
+  background-color: var(--color-bg-white);
+  transition: background-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.time-element:hover {
+  background-color: var(--color-bg-gray-light);
+}
+
+.time-element--selected {
+  background-color: var(--color-primary-dark);
+}
+
+.time-element--selected:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.time-element__text {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-default);
+  text-align: center;
+  white-space: nowrap;
+  color: var(--color-text-primary);
+}
+
+.time-element--selected .time-element__text {
+  color: #ffffff;
+}
+
+/* Time Picker Main Container */
+.time-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--spacing-8);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-white);
+  border: var(--border-width-thin) solid var(--color-bg-overlay);
+  box-shadow: var(--shadow-modal);
+}
+
+.time-picker__content {
+  display: flex;
+  gap: var(--spacing-4);
+  align-items: center;
+}
+
+.time-picker__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg-white);
+}

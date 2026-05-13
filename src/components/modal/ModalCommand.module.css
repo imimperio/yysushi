@@ -1,0 +1,89 @@
+.command {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-16);
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.command.between {
+  justify-content: space-between;
+}
+
+.command.end {
+  justify-content: flex-end;
+}
+
+.leftSection {
+  display: flex;
+  align-items: center;
+}
+
+.rightSection {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.buttonGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.fullButtonGroup {
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: var(--spacing-6) var(--spacing-8);
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-default);
+}
+
+.fullWidth {
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.button.default {
+  background: linear-gradient(to bottom, var(--color-bg-white), var(--color-bg-gray-dark) 88.021%);
+  border: var(--border-width-thin) solid var(--color-bg-disabled);
+  color: var(--color-text-primary);
+}
+
+.button.primary {
+  background: linear-gradient(to bottom, var(--color-gradient-primary-start), var(--color-gradient-primary-end));
+  color: var(--color-text-primary);
+}
+
+.icon {
+  flex-shrink: 0;
+  width: var(--spacing-16);
+  height: var(--spacing-16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.text {
+  padding: 0 var(--spacing-8);
+  flex-shrink: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.textFullWidth {
+  flex: 1 0 0;
+  min-width: 0;
+  justify-content: center;
+}

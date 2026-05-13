@@ -1,0 +1,181 @@
+Component Name,Section,Content,Props,Variants,Code
+Menu,Atom Layout,https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/be2c425b-4a4f-4ca3-888b-8483370635b4/6288621f088cf5747e26ed402e1ec9f0.png?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1776935653&Signature=PAcoYMi9dnJ1cyEny83vKfJYTyU=,"- className?: string
+- enable?: boolean (default: true)
+- selected?: boolean (default: false)
+- text?: string (default: ""{Company}"")
+- type?: ""Sub head"" | ""Header"" (default: ""Header"")","- type=""Header"", enable=true, selected=false: Folder icon + bold text + chevron icon (normal state)
+- type=""Header"", enable=true, selected=true: Folder icon + bold text + orange background + orange indicator (selected)
+- type=""Header"", enable=false, selected=false: Gray folder icon + gray text + gray chevron (disabled)
+- type=""Header"", enable=false, selected=true: Gray folder icon + gray text + gray background + gray indicator (disabled selected)
+- type=""Sub head"", enable=true, selected=false: Dot + bold text (normal state)
+- type=""Sub head"", enable=true, selected=true: Dot + bold text + orange background + orange indicator (selected)
+- type=""Sub head"", enable=false, selected=false: Dot + gray text (disabled)
+- type=""Sub head"", enable=false, selected=true: Dot + gray text + gray background + gray indicator (disabled selected)","const imgLeftIcon = ""https://www.figma.com/api/mcp/asset/aa227413-f854-4be3-b773-9d50e416b092"";
+const imgRightIcon = ""https://www.figma.com/api/mcp/asset/d5ac46b7-bd9b-43e6-921a-24acd9b900e7"";
+const imgDot = ""https://www.figma.com/api/mcp/asset/255c0469-e558-4f56-9ccc-7b2f66583285"";
+const imgLeftIcon1 = ""https://www.figma.com/api/mcp/asset/f1529c03-3c35-44a6-a403-899fd9acd6dd"";
+const imgRightIcon1 = ""https://www.figma.com/api/mcp/asset/77087434-0510-47da-8194-614387e63ac5"";
+
+type MenuProps = {
+  className?: string;
+  enable?: boolean;
+  selected?: boolean;
+  text?: string;
+  type?: ""Sub head"" | ""Header"";
+};
+
+export default function Menu({ className, enable = true, selected = false, text = ""{Company}"", type = ""Header"" }: MenuProps) {
+  const isEnableAndSelected = enable && selected;
+  const isHeaderAndEnableAndSelected = type === ""Header"" && enable && selected;
+  const isHeaderAndNotEnable = type === ""Header"" && !enable;
+  const isHeaderAndNotEnableAndNotSelected = type === ""Header"" && !enable && !selected;
+  const isHeaderAndNotEnableAndSelected = type === ""Header"" && !enable && selected;
+  const isSubHeadAndEnableAndSelected = type === ""Sub head"" && enable && selected;
+  const isSubHeadAndNotEnableAndNotSelected = type === ""Sub head"" && !enable && !selected;
+  const isSubHeadAndNotEnableAndSelected = type === ""Sub head"" && !enable && selected;
+  return (
+    <div className={className || `content-stretch flex gap-[4px] items-center px-[4px] py-[6px] relative rounded-[4px] w-[194px] ${isEnableAndSelected ? ""bg-[#fef4e9]"" : !enable && selected ? ""bg-[rgba(0,0,0,0.06)]"" : ""}`} id={isSubHeadAndEnableAndSelected ? ""node-8357_21468"" : isHeaderAndEnableAndSelected ? ""node-8357_21456"" : isSubHeadAndNotEnableAndSelected ? ""node-8357_21444"" : isHeaderAndNotEnableAndSelected ? ""node-8357_21432"" : isSubHeadAndNotEnableAndNotSelected ? ""node-8357_21420"" : isHeaderAndNotEnableAndNotSelected ? ""node-8357_21408"" : type === ""Sub head"" && enable && !selected ? ""node-8357_21396"" : ""node-8357_21384""}>
+      {type === ""Header"" && (
+        <div className=""relative shrink-0 size-[16px]"" id={isHeaderAndEnableAndSelected ? ""node-8357_21457"" : isHeaderAndNotEnableAndSelected ? ""node-8357_21433"" : isHeaderAndNotEnableAndNotSelected ? ""node-8357_21409"" : ""node-8357_21385""} data-name=""Left icon"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={isHeaderAndNotEnable ? imgLeftIcon1 : imgLeftIcon} />
+        </div>
+      )}
+      {type === ""Sub head"" && (
+        <div className=""relative shrink-0 size-[16px]"" id={isSubHeadAndEnableAndSelected ? ""node-8357_21472"" : isSubHeadAndNotEnableAndSelected ? ""node-8357_21448"" : isSubHeadAndNotEnableAndNotSelected ? ""node-8357_21424"" : ""node-8357_21400""} data-name=""Dot"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgDot} />
+        </div>
+      )}
+      {type === ""Header"" && enable && (
+        <p className=""flex-[1_0_0] font-['Sarabun:ExtraBold',sans-serif] leading-[1.45] min-w-px not-italic relative text-[#212121] text-[14px]"" data-node-id=""8357:21391"">
+          {text}
+        </p>
+      )}
+      {type === ""Sub head"" && enable && (
+        <p className=""flex-[1_0_0] font-['Sarabun:Bold',sans-serif] leading-[1.45] min-w-px not-italic relative text-[#212121] text-[14px]"" data-node-id=""8357:21403"">
+          {text}
+        </p>
+      )}
+      {isHeaderAndNotEnable && (
+        <p className=""flex-[1_0_0] font-['Sarabun:ExtraBold',sans-serif] leading-[1.45] min-w-px not-italic relative text-[14px] text-[rgba(0,0,0,0.35)]"" data-node-id=""8357:21415"">
+          {text}
+        </p>
+      )}
+      {selected && ((type === ""Header"" && !enable) || enable) && <div className={`h-[18px] rounded-[2px] shrink-0 w-[4px] ${isEnableAndSelected ? ""bg-[#fcb034]"" : ""bg-[rgba(0,0,0,0.1)]""}`} id={isSubHeadAndEnableAndSelected ? ""node-8357_21479"" : isHeaderAndEnableAndSelected ? ""node-8357_21467"" : ""node-8357_21443""} data-name=""Selected box"" />}
+      {type === ""Header"" && !selected && (
+        <div className=""relative shrink-0 size-[16px]"" id={isHeaderAndNotEnableAndNotSelected ? ""node-8357_21416"" : ""node-8357_21392""} data-name=""Right icon"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={isHeaderAndNotEnableAndNotSelected ? imgRightIcon1 : imgRightIcon} />
+        </div>
+      )}
+      {type === ""Sub head"" && !enable && (
+        <p className=""flex-[1_0_0] font-['Sarabun:Bold',sans-serif] leading-[1.45] min-w-px not-italic relative text-[14px] text-[rgba(0,0,0,0.35)]"" data-node-id=""8357:21427"">
+          {text}
+        </p>
+      )}
+      {isSubHeadAndNotEnableAndSelected && <div className=""bg-[rgba(0,0,0,0.1)] h-[18px] rounded-[2px] shrink-0 w-[4px]"" data-node-id=""8357:21455"" data-name=""Selected box"" />}
+    </div>
+  );
+}"
+Menu timeline,Atom Layout,https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/be2c425b-4a4f-4ca3-888b-8483370635b4/9f2112597cff31ba4cd65c4ad1462780.png?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1776935653&Signature=IEU77xURLGfTppA2pXAJRqzls94=,"- className?: string
+- enable?: boolean (default: true)
+- lineBottom?: boolean (default: true)
+- lineTop?: boolean (default: true)
+- selected?: boolean (default: false)
+- text?: string (default: ""{Company}"")
+- type?: ""Sub header"" | ""Header"" (default: ""Header"")","- type=""Header"", enable=true, selected=true: Blue status with WIP icon + bold text + orange background + orange indicator
+- type=""Header"", enable=true, selected=false: Blue status with WIP icon + bold text
+- type=""Header"", enable=false, selected=true: Gray status + gray text + gray background + gray indicator
+- type=""Header"", enable=false, selected=false: Gray status + gray text
+- type=""Sub header"", enable=true, selected=true: Small WIP status + bold text + orange background + orange indicator
+- type=""Sub header"", enable=true, selected=false: Small WIP status + bold text
+- type=""Sub header"", enable=false, selected=true: Small gray status + gray text + gray background + gray indicator
+- type=""Sub header"", enable=false, selected=false: Small gray status + gray text","const imgStatusDisable = ""https://www.figma.com/api/mcp/asset/f5297cde-a95f-4398-9ee7-d6bb0740e8f3"";
+const imgStatusWip = ""https://www.figma.com/api/mcp/asset/5437d03a-b20b-4ee7-88a0-f434c9e44a31"";
+
+type StatusProps = {
+  className?: string;
+  status?: ""WIP"" | ""Disable"";
+};
+
+function Status({ className, status = ""Disable"" }: StatusProps) {
+  const isWip = status === ""WIP"";
+  return (
+    <div className={className || `relative size-[20px] ${isWip ? """" : ""overflow-clip""}`} id={isWip ? ""node-14621_5089"" : ""node-14621_5085""}>
+      <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={isWip ? imgStatusWip : imgStatusDisable} />
+    </div>
+  );
+}
+
+type MenuTimelineProps = {
+  className?: string;
+  enable?: boolean;
+  lineBottom?: boolean;
+  lineTop?: boolean;
+  selected?: boolean;
+  text?: string;
+  type?: ""Sub header"" | ""Header"";
+};
+
+export default function MenuTimeline({ className, enable = true, lineBottom = true, lineTop = true, selected = false, text = ""{Company}"", type = ""Header"" }: MenuTimelineProps) {
+  const isHeaderAndNotEnable = type === ""Header"" && !enable;
+  const isHeaderAndNotSelectedAndEnable = type === ""Header"" && !selected && enable;
+  const isHeaderAndNotSelectedAndNotEnable = type === ""Header"" && !selected && !enable;
+  const isHeaderAndSelectedAndNotEnable = type === ""Header"" && selected && !enable;
+  const isSubHeaderAndEnable = type === ""Sub header"" && enable;
+  const isSubHeaderAndNotEnable = type === ""Sub header"" && !enable;
+  const isSubHeaderAndNotSelectedAndEnable = type === ""Sub header"" && !selected && enable;
+  const isSubHeaderAndNotSelectedAndNotEnable = type === ""Sub header"" && !selected && !enable;
+  const isSubHeaderAndSelectedAndEnable = type === ""Sub header"" && selected && enable;
+  const isSubHeaderAndSelectedAndNotEnable = type === ""Sub header"" && selected && !enable;
+  return (
+    <div className={className || `content-stretch flex gap-[8px] items-center pr-[4px] py-[4px] relative rounded-[4px] w-[194px] ${!selected ? """" : selected && !enable ? ""bg-[rgba(0,0,0,0.06)]"" : ""bg-[#fef4e9]""}`} id={isSubHeaderAndNotSelectedAndNotEnable ? ""node-8357_21602"" : isSubHeaderAndNotSelectedAndEnable ? ""node-8357_21589"" : isSubHeaderAndSelectedAndNotEnable ? ""node-8357_21576"" : isSubHeaderAndSelectedAndEnable ? ""node-8357_21563"" : isHeaderAndNotSelectedAndNotEnable ? ""node-8357_21550"" : isHeaderAndNotSelectedAndEnable ? ""node-8357_21537"" : isHeaderAndSelectedAndNotEnable ? ""node-8357_21524"" : ""node-8357_21511""}>
+      <div className=""absolute bottom-[-8px] content-stretch flex flex-col items-center left-[6px] px-[5px] top-[-8px] w-[12px]"" id={isSubHeaderAndNotSelectedAndNotEnable ? ""node-8357_21604"" : isSubHeaderAndNotSelectedAndEnable ? ""node-8357_21591"" : isSubHeaderAndSelectedAndNotEnable ? ""node-8357_21578"" : isSubHeaderAndSelectedAndEnable ? ""node-8357_21565"" : isHeaderAndNotSelectedAndNotEnable ? ""node-8357_21552"" : isHeaderAndNotSelectedAndEnable ? ""node-8357_21539"" : isHeaderAndSelectedAndNotEnable ? ""node-8357_21526"" : ""node-8357_21513""} data-name=""Bar and Status"">
+        <div className=""content-stretch flex flex-[1_0_0] items-center min-h-px relative w-full"" id={isSubHeaderAndNotSelectedAndNotEnable ? ""node-8358_7900"" : isSubHeaderAndNotSelectedAndEnable ? ""node-8358_7906"" : isSubHeaderAndSelectedAndNotEnable ? ""node-8358_7901"" : isSubHeaderAndSelectedAndEnable ? ""node-8358_7904"" : isHeaderAndNotSelectedAndNotEnable ? ""node-8358_7899"" : isHeaderAndNotSelectedAndEnable ? ""node-8358_7905"" : isHeaderAndSelectedAndNotEnable ? ""node-8358_7902"" : ""node-8358_7903""} data-name=""Bar Top"">
+          {lineTop && <div className=""bg-[rgba(0,0,0,0.1)] flex-[1_0_0] h-full min-w-px"" data-node-id=""8357:21514"" data-name=""Bar Top"" />}
+        </div>
+        <div className=""content-stretch flex flex-[1_0_0] items-center min-h-px relative w-full"" id={isSubHeaderAndNotSelectedAndNotEnable ? ""node-8358_7961"" : isSubHeaderAndNotSelectedAndEnable ? ""node-8358_7965"" : isSubHeaderAndSelectedAndNotEnable ? ""node-8358_7962"" : isSubHeaderAndSelectedAndEnable ? ""node-8358_7963"" : isHeaderAndNotSelectedAndNotEnable ? ""node-8358_7968"" : isHeaderAndNotSelectedAndEnable ? ""node-8358_7964"" : isHeaderAndSelectedAndNotEnable ? ""node-8358_7967"" : ""node-8358_7966""} data-name=""Bar Bottom"">
+          {lineBottom && <div className=""bg-[rgba(0,0,0,0.1)] flex-[1_0_0] h-full min-w-px"" data-node-id=""8357:21516"" data-name=""Bar Bottom"" />}
+        </div>
+      </div>
+      {type === ""Header"" && (
+        <div className=""relative shrink-0 size-[24px]"" id={isHeaderAndNotSelectedAndNotEnable ? ""node-8357_21558"" : isHeaderAndNotSelectedAndEnable ? ""node-8357_21545"" : isHeaderAndSelectedAndNotEnable ? ""node-8357_21532"" : ""node-8357_21519""} data-name=""Big Status"">
+          <div className={`-translate-x-1/2 -translate-y-1/2 absolute left-1/2 rounded-[10px] size-[20px] top-1/2 ${isHeaderAndNotEnable ? ""bg-[#e5e5e6]"" : ""bg-[#0064c5]""}`} id={isHeaderAndNotSelectedAndNotEnable ? ""node-8357_21559"" : isHeaderAndNotSelectedAndEnable ? ""node-8357_21546"" : isHeaderAndSelectedAndNotEnable ? ""node-8357_21533"" : ""node-8357_21520""} data-name=""Big Status"">
+            {type === ""Header"" && enable && <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgStatusWip} />}
+            {isHeaderAndNotEnable && <Status className=""absolute inset-0 overflow-clip"" />}
+          </div>
+        </div>
+      )}
+      {type === ""Sub header"" && (
+        <div className=""relative shrink-0 size-[24px]"" id={isSubHeaderAndNotSelectedAndNotEnable ? ""node-8357_21608"" : isSubHeaderAndNotSelectedAndEnable ? ""node-8357_21595"" : isSubHeaderAndSelectedAndNotEnable ? ""node-8357_21582"" : ""node-8357_21569""} data-name=""Status"">
+          <Status className={`-translate-x-1/2 -translate-y-1/2 absolute left-1/2 size-[14px] top-1/2 ${isSubHeaderAndNotEnable ? ""overflow-clip"" : """"}`} status={isSubHeaderAndEnable ? ""WIP"" : undefined} />
+        </div>
+      )}
+      {isHeaderAndNotEnable && (
+        <div className=""flex flex-[1_0_0] flex-col font-['Sarabun:ExtraBold',sans-serif] justify-center leading-[0] min-w-px not-italic relative text-[14px] text-[rgba(0,0,0,0.35)]"" data-node-id=""8357:21534"">
+          <p className=""leading-[1.45]"">{text}</p>
+        </div>
+      )}
+      {isSubHeaderAndEnable && (
+        <div className=""flex flex-[1_0_0] flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] min-w-px not-italic relative text-[#212121] text-[0px]"" data-node-id=""8357:21573"">
+          <p className=""font-['Sarabun:Bold',sans-serif] leading-[1.45] text-[14px]"">{text}</p>
+        </div>
+      )}
+      {selected && ((type === ""Header"" && !enable) || (type === ""Sub header"" && enable)) && <div className={`h-[18px] rounded-[2px] shrink-0 w-[4px] ${isSubHeaderAndSelectedAndEnable ? ""bg-[#fcb034]"" : ""bg-[rgba(0,0,0,0.1)]""}`} id={isSubHeaderAndSelectedAndEnable ? ""node-8357_21575"" : ""node-8357_21536""} data-name=""Selected box"" />}
+      {isSubHeaderAndNotEnable && (
+        <div className=""flex flex-[1_0_0] flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] min-w-px not-italic relative text-[0px] text-[rgba(0,0,0,0.35)]"" data-node-id=""8357:21586"">
+          <p className=""font-['Sarabun:Bold',sans-serif] leading-[1.45] text-[14px]"">{text}</p>
+        </div>
+      )}
+      {type === ""Header"" && selected && enable && (
+        <div className=""flex flex-[1_0_0] flex-col font-['Sarabun:ExtraBold',sans-serif] justify-center leading-[0] min-w-px not-italic relative text-[#212121] text-[14px]"" data-node-id=""8357:21521"">
+          <p className=""leading-[1.45]"">{text}</p>
+        </div>
+      )}
+      {selected && ((type === ""Header"" && enable) || (type === ""Sub header"" && !enable)) && <div className={`h-[18px] rounded-[2px] shrink-0 w-[4px] ${isSubHeaderAndSelectedAndNotEnable ? ""bg-[rgba(0,0,0,0.1)]"" : ""bg-[#fcb034]""}`} id={isSubHeaderAndSelectedAndNotEnable ? ""node-8357_21588"" : ""node-8357_21523""} data-name=""Selected box"" />}
+      {isHeaderAndNotSelectedAndEnable && (
+        <div className=""flex flex-col font-['Sarabun:ExtraBold',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#212121] text-[14px] w-[158px]"" data-node-id=""8357:21547"">
+          <p className=""leading-[1.45]"">{text}</p>
+        </div>
+      )}
+    </div>
+  );
+}"

@@ -1,0 +1,143 @@
+Component Name,Section,Content
+Pagination Button,Atom Layout,https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/f2042979-42e4-433b-a390-5b01cfff865c/57da652632c85853e952dd1311637a5a.png?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1776946344&Signature=yv3dyayD8DarlNGPx1CgGRUrclQ=
+Pagination Button,Props,"- className?: string
+- number?: boolean (default: true)
+- select?: boolean (default: false)"
+Pagination Button,Variants,"- number=false, select=false: Arrow button (navigation left/right)
+- number=true, select=true: Selected number (orange border #fcb034)
+- number=true, select=false: Unselected number (gray border rgba(0,0,0,0.06))"
+Pagination Button,Code,"const imgColor = ""https://www.figma.com/api/mcp/asset/abf705a9-9c23-4bda-aff4-acba2d4a939a"";
+const imgColor1 = ""https://www.figma.com/api/mcp/asset/4a6f3185-3d1d-43c8-8dd1-2bd8564149cf"";
+const imgColor2 = ""https://www.figma.com/api/mcp/asset/ddd6fcb7-f8c6-470c-86e9-bcf508a5fe98"";
+const imgColor3 = ""https://www.figma.com/api/mcp/asset/48d492c9-d6fd-4b44-852a-16fe2c6d935f"";
+
+type PaginationButtonProps = {
+  className?: string;
+  number?: boolean;
+  select?: boolean;
+};
+
+export default function PaginationButton({ className, number = true, select = false }: PaginationButtonProps) {
+  const isNotSelectAndNotNumber = !select && !number;
+  const isNotSelectAndNumber = !select && number;
+  const isSelectAndNumber = select && number;
+  return (
+    <div className={className || ""bg-[rgba(255,255,255,0.96)] border border-solid content-stretch flex items-center justify-center overflow-clip px-[8px] py-[6px] relative rounded-[4px] size-[32px] "" + (!select ? ""border-[rgba(0,0,0,0.06)]"" : ""border-[#fcb034]""} data-name=""Pagination-Button"">
+      <div className={""relative shrink-0 "" + (number ? ""h-[9.8px] w-[4.887px]"" : ""h-[8px] w-[4.94px]""} data-name=""Color"">
+        <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={isNotSelectAndNumber ? imgColor3 : isSelectAndNumber ? imgColor2 : isNotSelectAndNotNumber ? imgColor1 : imgColor} />
+      </div>
+    </div>
+  );
+}"
+Pagination,Atom Layout,https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/f2042979-42e4-433b-a390-5b01cfff865c/1c99c538f7d478238365abd39f7a8297.png?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1776946344&Signature=0vKQpSBfeXqD7tJ4JJ/FQJf24l8=
+Pagination,Props,"- className?: string"
+Pagination,Variants,"- Default: Shows prev arrow, selected page 1 (orange), pages 2-5 (gray), more button (...), pages 8-9 (gray), ""10 / Pages"" button with arrow, next arrow, page dropdown button"
+Pagination,Code,"const imgColor = ""https://www.figma.com/api/mcp/asset/b2196ef6-3bbe-44a3-bf87-97cbb6992749"";
+const imgColor1 = ""https://www.figma.com/api/mcp/asset/b5dd640c-fc3a-4774-902e-4e14804930fc"";
+const imgColor2 = ""https://www.figma.com/api/mcp/asset/92b547b9-6784-4df8-8a31-82cbaa6e7e23"";
+const imgColor3 = ""https://www.figma.com/api/mcp/asset/e093b305-d556-440c-a304-b8a4afb044f3"";
+const imgColor4 = ""https://www.figma.com/api/mcp/asset/c24dd0c3-2da6-4c83-8180-e268fb47c214"";
+const imgColor5 = ""https://www.figma.com/api/mcp/asset/b368e369-9278-423c-b6b3-4cf45d525b80"";
+const imgColor6 = ""https://www.figma.com/api/mcp/asset/d3831868-ac1a-406f-b3f0-c923d6a18a90"";
+const imgColor7 = ""https://www.figma.com/api/mcp/asset/891e7044-52b0-4bb9-83c0-213392eed80e"";
+const imgIconRight = ""https://www.figma.com/api/mcp/asset/b7d675d2-7d01-474d-828e-7f1e0b14ff76"";
+const imgColor8 = ""https://www.figma.com/api/mcp/asset/0a7e4e3d-7e62-43c0-9214-a675343e3e59"";
+
+function ButtonMore({ className }: { className?: string }) {
+  return (
+    <div className={className || ""content-stretch flex items-center justify-center overflow-clip px-[8px] py-[6px] relative rounded-[4px] size-[32px]""} data-name=""Button/More"">
+      <div className=""h-[2.666px] relative shrink-0 w-[10.666px]"" data-name=""Color"">
+        <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgColor} />
+      </div>
+    </div>
+  );
+}
+
+type PaginationButtonProps = {
+  className?: string;
+  number?: boolean;
+  select?: boolean;
+};
+
+function PaginationButton({ className, number = true, select = true }: PaginationButtonProps) {
+  const isSelectAndNumber = select && number;
+  return (
+    <div className={className || ""bg-[rgba(255,255,255,0.96)] border border-solid content-stretch flex items-center justify-center overflow-clip px-[8px] py-[6px] relative rounded-[4px] size-[32px] "" + (isSelectAndNumber ? ""border-[#fcb034]"" : ""border-[rgba(0,0,0,0.06)]"")} data-name=""Pagination-Button"">
+      <div className={""relative shrink-0 "" + (isSelectAndNumber ? ""h-[9.8px] w-[4.887px]"" : ""h-[8px] w-[4.94px]""} data-name=""Color"">
+        <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={isSelectAndNumber ? imgColor2 : imgColor1} />
+      </div>
+    </div>
+  );
+}
+
+export default function Pagination({ className }: { className?: string }) {
+  return (
+    <div className={className || ""content-stretch flex gap-[8px] items-center relative""} data-name=""Pagination"">
+      <PaginationButton className=""bg-[rgba(255,255,255,0.96)] border border-[rgba(0,0,0,0.06)] border-solid content-stretch flex items-center justify-center overflow-clip px-[8px] py-[6px] relative rounded-[4px] shrink-0 size-[32px]"" number={false} select={false} />
+      <PaginationButton className=""bg-[rgba(255,255,255,0.96)] border border-[#fcb034] border-solid content-stretch flex items-center justify-center overflow-clip px-[8px] py-[6px] relative rounded-[4px] shrink-0 size-[32px]"" />
+      <div className=""bg-[rgba(255,255,255,0.96)] border border-[rgba(0,0,0,0.06)] border-solid content-stretch flex items-center justify-center overflow-clip px-[8px] py-[6px] relative rounded-[4px] shrink-0 size-[32px]"" data-name=""Pagination-Button"">
+        <div className=""h-[9.8px] relative shrink-0 w-[4.887px]"" data-name=""Color"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgColor3} />
+        </div>
+      </div>
+      <div className=""bg-[rgba(255,255,255,0.96)] border border-[rgba(0,0,0,0.06)] border-solid content-stretch flex items-center justify-center overflow-clip px-[8px] py-[6px] relative rounded-[4px] shrink-0 size-[32px]"" data-name=""Pagination-Button"">
+        <div className=""h-[9.8px] relative shrink-0 w-[4.887px]"" data-name=""Color"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgColor4} />
+        </div>
+      </div>
+      <div className=""bg-[rgba(255,255,255,0.96)] border border-[rgba(0,0,0,0.06)] border-solid content-stretch flex items-center justify-center overflow-clip px-[8px] py-[6px] relative rounded-[4px] shrink-0 size-[32px]"" data-name=""Pagination-Button"">
+        <div className=""h-[9.8px] relative shrink-0 w-[4.887px]"" data-name=""Color"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgColor5} />
+        </div>
+      </div>
+      <ButtonMore className=""content-stretch flex items-center justify-center overflow-clip px-[8px] py-[6px] relative rounded-[4px] shrink-0 size-[32px]"" />
+      <div className=""bg-[rgba(255,255,255,0.96)] border border-[rgba(0,0,0,0.06)] border-solid content-stretch flex items-center justify-center overflow-clip px-[8px] py-[6px] relative rounded-[4px] shrink-0 size-[32px]"" data-name=""Pagination-Button"">
+        <div className=""h-[9.8px] relative shrink-0 w-[4.887px]"" data-name=""Color"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgColor6} />
+        </div>
+      </div>
+      <div className=""bg-[rgba(255,255,255,0.96)] border border-[rgba(0,0,0,0.06)] border-solid content-stretch flex items-center justify-center overflow-clip px-[8px] py-[6px] relative rounded-[4px] shrink-0 size-[32px]"" data-name=""Pagination-Button"">
+        <div className=""h-[8px] relative shrink-0 w-[4.94px]"" data-name=""Color"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgColor7} />
+        </div>
+      </div>
+      <div className=""border border-[rgba(0,0,0,0.1)] border-solid content-stretch flex items-center overflow-clip px-[8px] py-[6px] relative rounded-[4px] shrink-0"" data-name=""Button"">
+        <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#212121] text-[14px] text-center whitespace-nowrap"" data-name=""Text"">
+            <p className=""leading-[1.45]"">10 / Pages</p>
+          </div>
+        </div>
+        <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Right"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconRight} />
+        </div>
+      </div>
+      <div className=""bg-[rgba(255,255,255,0.96)] content-stretch flex h-[32px] items-center justify-center overflow-clip px-[8px] py-[6px] relative rounded-[4px] shrink-0"" data-name=""Pagination-Button"">
+        <div className=""h-[9.8px] relative shrink-0 w-[4.887px]"" data-name=""Color"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgColor8} />
+        </div>
+      </div>
+      <div className=""border border-[rgba(0,0,0,0.1)] border-solid content-stretch flex items-center overflow-clip px-[8px] py-[6px] relative rounded-[4px] shrink-0"" data-name=""Button"">
+        <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[14px] text-[rgba(0,0,0,0.35)] text-center whitespace-nowrap"" data-name=""Text"">
+            <p className=""leading-[1.45]"">Page Number</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}"
+Button More,Atom Layout,https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/f2042979-42e4-433b-a390-5b01cfff865c/1c99c538f7d478238365abd39f7a8297.png?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1776946344&Signature=0vKQpSBfeXqD7tJ4JJ/FQJf24l8=
+Button More,Props,"- className?: string"
+Button More,Variants,"- Default: Shows three dots (ellipsis) indicating more pages exist"
+Button More,Code,"const imgColor = ""https://www.figma.com/api/mcp/asset/b2196ef6-3bbe-44a3-bf87-97cbb6992749"";
+
+export default function ButtonMore({ className }: { className?: string }) {
+  return (
+    <div className={className || ""content-stretch flex items-center justify-center overflow-clip px-[8px] py-[6px] relative rounded-[4px] size-[32px]""} data-name=""Button/More"">
+      <div className=""h-[2.666px] relative shrink-0 w-[10.666px]"" data-name=""Color"">
+        <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgColor} />
+      </div>
+    </div>
+  );
+}
+"

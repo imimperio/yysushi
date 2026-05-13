@@ -1,0 +1,187 @@
+Component Name,Section,Content,Props,Variants,Code
+Breadcrumb push pin,Atom Layout,https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/341f3c3a-05e2-4037-b00e-b1100612b9e3/6fdfe0738526bdde308c1a0527ba129d.png,"- className?: string
+- select?: boolean (default: false)","- select=false: Default gray color
+- select=true: Yellow/active color","const imgVector = ""https://www.figma.com/api/mcp/asset/4fe65fe4-d7d2-4a15-88fe-b593826de283"";
+const imgVector1 = ""https://www.figma.com/api/mcp/asset/50fbad22-5781-4e93-b6ce-03b3ebdc02b4"";
+
+type PushPinProps = {
+  className?: string;
+  select?: boolean;
+};
+
+export default function BreadcrumbPushPin({ className, select = false }: PushPinProps) {
+  const isSelect = select;
+  return (
+    <div className={className || ""relative size-[16px]""}>
+      <div className=""absolute inset-0 overflow-clip"" data-name=""Push pin"">
+        <div className=""absolute inset-[8.33%_20.83%]"" data-name=""Vector"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={isSelect ? imgVector1 : imgVector} />
+        </div>
+      </div>
+    </div>
+  );
+}"
+Breadcrumb tag,Atom Layout,https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/341f3c3a-05e2-4037-b00e-b1100612b9e3/fce910c394b5ac1181216e23e1e098e8.png,"- className?: string
+- select?: boolean (default: false)
+- text?: string (default: ""{65-128: BBL}"")","- select=false: Semi-transparent yellow background (rgba(255,210,0,0.3))
+- select=true: Solid yellow background (#ffd200)","const imgVector = ""https://www.figma.com/api/mcp/asset/ae3185c1-ec70-420b-849e-36bcaf51886d"";
+
+type BreadcrumbTagProps = {
+  className?: string;
+  select?: boolean;
+  text?: string;
+};
+
+export default function BreadcrumbTag({ className, select = false, text = ""{65-128: BBL}"" }: BreadcrumbTagProps) {
+  const isNotSelect = !select;
+  const isSelect = select;
+  return (
+    <div className={className || `content-stretch flex relative ${isSelect ? ""items-start"" : ""bg-[rgba(255,210,0,0.3)] gap-[6px] h-[26.408px] items-center px-[6px] py-[2px] rounded-[4px]""}`}>
+      {isNotSelect && (
+        <>
+          <p className=""font-['Sarabun:Bold',sans-serif] leading-[1.45] not-italic relative shrink-0 text-[#212121] text-[14px] whitespace-nowrap"">{text}</p>
+          <div className=""overflow-clip relative shrink-0 size-[16px]"" data-name=""Close-or-Reject"">
+            <div className=""absolute inset-[20.83%]"" data-name=""Vector"">
+              <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector} />
+            </div>
+          </div>
+        </>
+      )}
+      {isSelect && (
+        <div className=""bg-[#ffd200] content-stretch flex gap-[6px] h-[26.408px] items-center px-[6px] py-[2px] relative rounded-[4px] shrink-0"" data-name=""Tag"">
+          <p className=""font-['Sarabun:Bold',sans-serif] leading-[1.45] not-italic relative shrink-0 text-[#212121] text-[14px] whitespace-nowrap"">{text}</p>
+          <div className=""overflow-clip relative shrink-0 size-[16px]"" data-name=""Close-or-Reject"">
+            <div className=""absolute inset-[20.83%]"" data-name=""Vector"">
+              <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector} />
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}"
+Breadcrumb navigation link,Atom Layout,,"- className?: string
+- text?: string (default: ""Nav1"")
+- href?: string","- Clickable state with blue color (#00a7cc)
+- Hover effect (optional)","export default function BreadcrumbNavLink({ className, text = ""Nav1"", href = ""#"" }: { className?: string; text?: string; href?: string }) {
+  return (
+    <a href={href} className={className || ""font-['Sarabun:Bold',sans-serif] leading-[1.45] not-italic relative shrink-0 text-[#00a7cc] text-[14px] whitespace-nowrap hover:underline"">{text}</a>
+  );
+}"
+Breadcrumb navigation current,Atom Layout,,"- className?: string
+- text?: string (default: ""NavCurrent"")","- Current page state with black color (#212121)
+- Non-clickable","export default function BreadcrumbNavCurrent({ className, text = ""NavCurrent"" }: { className?: string; text?: string }) {
+  return (
+    <span className={className || ""font-['Sarabun:Bold',sans-serif] leading-[1.45] not-italic relative shrink-0 text-[#212121] text-[14px] whitespace-nowrap"">{text}</span>
+  );
+}"
+Breadcrumb separator,Atom Layout,,"- className?: string
+- separator?: string (default: ""/"")","- Separator between navigation items","export default function BreadcrumbSeparator({ className, separator = ""/"" }: { className?: string; separator?: string }) {
+  return (
+    <span className={className || ""font-['Sarabun:Bold',sans-serif] leading-[1.45] not-italic relative shrink-0 text-[#212121] text-[14px] whitespace-nowrap"">{separator}</span>
+  );
+}"
+Breadcrumb full,Atom Layout,https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/341f3c3a-05e2-4037-b00e-b1100612b9e3/71ea01a8fcda7bc1d22e1396ec07caa1.png,"- className?: string
+- items?: Array<{text: string, isCurrent?: boolean, href?: string}>
+- showPin?: boolean (default: true)
+- tags?: Array<{text: string, select?: boolean}>","- showPin=true: Includes push pin icon
+- showPin=false: Without push pin
+- With/without tags on right side
+- Multiple navigation items","const imgVector = ""https://www.figma.com/api/mcp/asset/e563548a-6efe-420d-bfe8-a8ebbcf6e4ef"";
+const imgVector1 = ""https://www.figma.com/api/mcp/asset/18de33bf-3398-4cbb-904a-1aecd7cf8b1f"";
+
+type NavItem = {
+  text: string;
+  isCurrent?: boolean;
+  href?: string;
+};
+
+type TagItem = {
+  text: string;
+  select?: boolean;
+};
+
+type BreadcrumbFullProps = {
+  className?: string;
+  items?: NavItem[];
+  showPin?: boolean;
+  tags?: TagItem[];
+};
+
+function PushPin({ className }: { className?: string }) {
+  return (
+    <div className={className || ""relative size-[16px]""}>
+      <div className=""absolute inset-0 overflow-clip"" data-name=""Push pin"">
+        <div className=""absolute inset-[8.33%_20.83%]"" data-name=""Vector"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Tag({ text, select = false }: { text: string; select?: boolean }) {
+  const isNotSelect = !select;
+  return (
+    <div className={`content-stretch flex relative ${select ? ""items-start"" : ""bg-[rgba(255,210,0,0.3)] gap-[6px] h-[26.408px] items-center px-[6px] py-[2px] rounded-[4px]""}`}>
+      {isNotSelect && (
+        <>
+          <p className=""font-['Sarabun:Bold',sans-serif] leading-[1.45] not-italic relative shrink-0 text-[#212121] text-[14px] whitespace-nowrap"">{text}</p>
+          <div className=""overflow-clip relative shrink-0 size-[16px]"" data-name=""Close-or-Reject"">
+            <div className=""absolute inset-[20.83%]"" data-name=""Vector"">
+              <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector1} />
+            </div>
+          </div>
+        </>
+      )}
+      {select && (
+        <div className=""bg-[#ffd200] content-stretch flex gap-[6px] h-[26.408px] items-center px-[6px] py-[2px] relative rounded-[4px] shrink-0"" data-name=""Tag"">
+          <p className=""font-['Sarabun:Bold',sans-serif] leading-[1.45] not-italic relative shrink-0 text-[#212121] text-[14px] whitespace-nowrap"">{text}</p>
+          <div className=""overflow-clip relative shrink-0 size-[16px]"" data-name=""Close-or-Reject"">
+            <div className=""absolute inset-[20.83%]"" data-name=""Vector"">
+              <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgVector1} />
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function Breadcrumb({ className, items = [], showPin = true, tags = [] }: BreadcrumbFullProps) {
+  const defaultItems: NavItem[] = [
+    { text: ""Nav1"" },
+    { text: ""Nav2"" },
+    { text: ""Nav3"" },
+    { text: ""NavCurrent"", isCurrent: true }
+  ];
+
+  const navItems = items.length > 0 ? items : defaultItems;
+
+  return (
+    <div className={className || ""content-stretch flex gap-[16px] h-[30px] items-center py-[2px] relative""} data-name=""Breadcrumb"">
+      <div className=""content-stretch flex gap-[10px] items-center relative shrink-0"" data-name=""Left"">
+        {navItems.map((item, index) => (
+          <React.Fragment key={index}>
+            {item.isCurrent ? (
+              <span className=""font-['Sarabun:Bold',sans-serif] leading-[1.45] not-italic relative shrink-0 text-[#212121] text-[14px] whitespace-nowrap"">{item.text}</span>
+            ) : (
+              <a href={item.href} className=""font-['Sarabun:Bold',sans-serif] leading-[1.45] not-italic relative shrink-0 text-[#00a7cc] text-[14px] whitespace-nowrap hover:underline"">{item.text}</a>
+            )}
+            {index < navItems.length - 1 && (
+              <span className=""font-['Sarabun:Bold',sans-serif] leading-[1.45] not-italic relative shrink-0 text-[#212121] text-[14px] whitespace-nowrap"">/</span>
+            )}
+          </React.Fragment>
+        ))}
+        {showPin && <PushPin className=""relative shrink-0 size-[16px]"" />}
+      </div>
+      {tags.length > 0 && (
+        <div className=""content-stretch flex gap-[16px] items-start relative shrink-0"" data-name=""Right"">
+          {tags.map((tag, index) => (
+            <Tag key={index} text={tag.text} select={tag.select} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}"

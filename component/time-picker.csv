@@ -1,0 +1,71 @@
+Component Name,Section,Content,Props,Variants,Code
+Time element,Atom Layout,https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/ab4e5309-2021-4081-ba2e-8fb227dcf4bb/3418777463157724d6dbce4c20ce1921.png,"- className?: string
+- select?: boolean (default: false)
+- value?: string (default: ""00"")","- select=false: White background (#ffffff) with black text (#212121)
+- select=true: Orange background (#fcb034) with white text","type TimeProps = {
+  className?: string;
+  select?: boolean;
+  value?: string;
+};
+
+export default function TimeElement({ className, select = false, value = ""00"" }: TimeProps) {
+  const isSelect = select;
+  return (
+    <div className={className || `content-stretch flex items-center justify-center overflow-clip p-[4px] relative rounded-[4px] w-[40px] ${isSelect ? ""bg-[#fcb034]"" : ""bg-white""}`}>
+      <div className={`flex flex-col font-[""Sarabun:Regular"",sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[14px] text-center whitespace-nowrap ${isSelect ? ""text-white"" : ""text-[#212121]""}`}>
+        <p className=""leading-[1.45]"">{value}</p>
+      </div>
+    </div>
+  );
+}"
+Time picker main,Organism Layout,https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/ab4e5309-2021-4081-ba2e-8fb227dcf4bb/5f6a2278cc576ed76c8739e83a9a7096.png,"- className?: string
+- hours?: string[] (default: [""00"", ""01"", ""02"", ""03"", ""04"", ""05"", ""06""])
+- minutes?: string[] (default: [""00"", ""01"", ""02"", ""03"", ""04"", ""05"", ""06""])
+- selectedHour?: string
+- selectedMinute?: string","- Two columns: Hours and Minutes
+- 4px gap between columns
+- Each column contains time elements
+- White background with border (rgba(0,0,0,0.1))
+- Shadow: 0px 0px 8px 0px rgba(0,0,0,0.1)","type TimeElementProps = {
+  className?: string;
+  select?: boolean;
+  value?: string;
+};
+
+type TimePickerProps = {
+  className?: string;
+  hours?: string[];
+  minutes?: string[];
+  selectedHour?: string;
+  selectedMinute?: string;
+};
+
+function TimeElement({ className, select = false, value = ""00"" }: TimeElementProps) {
+  const isSelect = select;
+  return (
+    <div className={className || `content-stretch flex items-center justify-center overflow-clip p-[4px] relative rounded-[4px] w-[40px] ${isSelect ? ""bg-[#fcb034]"" : ""bg-white""}`}>
+      <div className={`flex flex-col font-[""Sarabun:Regular"",sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[14px] text-center whitespace-nowrap ${isSelect ? ""text-white"" : ""text-[#212121]""}`}>
+        <p className=""leading-[1.45]"">{value}</p>
+      </div>
+    </div>
+  );
+}
+
+export default function TimePicker({ className, hours = [""00"", ""01"", ""02"", ""03"", ""04"", ""05"", ""06""], minutes = [""00"", ""01"", ""02"", ""03"", ""04"", ""05"", ""06""], selectedHour, selectedMinute }: TimePickerProps) {
+  return (
+    <div className={className || ""bg-white border border-[rgba(0,0,0,0.1)] border-solid content-stretch flex flex-col items-start overflow-clip p-[8px] relative rounded-[4px] shadow-[0px_0px_8px_0px_rgba(0,0,0,0.1)]""}>
+      <div className=""content-stretch flex gap-[4px] items-center relative shrink-0"">
+        <div className=""bg-white content-stretch flex flex-col gap-[4px] items-center justify-center overflow-clip relative shrink-0"">
+          {hours.map((hour) => (
+            <TimeElement key={hour} value={hour} select={selectedHour === hour} />
+          ))}
+        </div>
+        <div className=""bg-white content-stretch flex flex-col gap-[4px] items-center justify-center overflow-clip relative shrink-0"">
+          {minutes.map((minute) => (
+            <TimeElement key={minute} value={minute} select={selectedMinute === minute} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}"

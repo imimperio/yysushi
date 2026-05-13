@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mockup Form - Design System</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700;800&display=swap');
+
+    :root {
+      /* Colors - White */
+      --color-bg-white: #ffffff;
+      --color-bg-white-opaque: rgba(255, 255, 255, 0.96);
+
+      /* Colors - Black */
+      --color-text-primary: #212121;
+      --color-text-title: #212121;
+
+      /* Colors - Light Gray */
+      --color-bg-gray-light: #fafafa;
+      --color-bg-gray: #f5f5f5;
+      --color-bg-gray-dark: #efefef;
+      --color-bg-gray-medium: #e1e2e6;
+      --color-bg-disabled: rgba(0, 0, 0, 0.1);
+      --color-text-placeholder: #9da6ad;
+      --color-text-disabled: rgba(0, 0, 0, 0.35);
+      --color-bg-header: #e5e5e6;
+
+      /* Colors - Light Yellow */
+      --color-bg-notice: #fff6cc;
+      --color-bg-selected: #fef4e9;
+      --color-bg-tag-unselected: rgba(255, 210, 0, 0.3);
+      --color-bg-tag-selected: #ffd200;
+      --color-primary-light: #ffe366;
+      --color-primary-dark: #fcb034;
+      --color-primary: #ffcf36;
+      --color-primary-hover: #ffd200;
+
+      /* Error Color */
+      --color-error: #c60651;
+      --color-bg-pink: #ecacc4;
+
+      /* Link Color */
+      --color-link: #00a7cc;
+      --color-link-hover: #57c3db;
+
+      /* Gradient Colors */
+      --color-gradient-primary-start: #ffcf36;
+      --color-gradient-primary-end: #fcb034;
+      --color-gradient-black-start: #97989b;
+      --color-gradient-black-end: #646568;
+      --color-gradient-secondary-start: #ffffff;
+      --color-gradient-secondary-end: #efefef;
+      --color-gradient-red-start: #d9598a;
+      --color-gradient-red-end: #c60651;
+
+      /* Typography */
+      --font-family-base: 'Sarabun', sans-serif;
+      --font-weight-regular: 400;
+      --font-weight-bold: 700;
+      --font-weight-extrabold: 800;
+      --font-size-h1: 42px;
+      --font-size-h2: 28px;
+      --font-size-h3: 21px;
+      --font-size-body: 14px;
+      --font-size-small: 10px;
+      --font-size-action: 11px;
+      --line-height-default: 1.45;
+
+      /* Spacing */
+      --spacing-2: 2px;
+      --spacing-4: 4px;
+      --spacing-6: 6px;
+      --spacing-8: 8px;
+      --spacing-10: 10px;
+      --spacing-12: 12px;
+      --spacing-16: 16px;
+      --spacing-20: 20px;
+      --spacing-24: 24px;
+      --spacing-32: 32px;
+
+      /* Border Radius */
+      --radius-sm: 2px;
+      --radius-md: 4px;
+      --radius-lg: 10px;
+      --radius-pill: 20px;
+      --radius-round: 40px;
+
+      /* Border Width */
+      --border-width-thin: 1px;
+      --border-width-thick: 2px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-body);
+      line-height: var(--line-height-default);
+      color: var(--color-text-primary);
+      background-color: var(--color-bg-gray-light);
+      padding: var(--spacing-24);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background-color: var(--color-bg-white);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-24);
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-4);
+      margin-bottom: var(--spacing-24);
+    }
+
+    .breadcrumb-item {
+      color: var(--color-link);
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-body);
+      font-weight: var(--font-weight-bold);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .breadcrumb-item:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb-separator {
+      color: var(--color-text-placeholder);
+    }
+
+    .breadcrumb-current {
+      color: var(--color-text-primary);
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-body);
+      font-weight: var(--font-weight-bold);
+      cursor: default;
+    }
+
+    /* Page Title */
+    .page-title {
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-h2);
+      font-weight: var(--font-weight-extrabold);
+      color: var(--color-text-primary);
+      margin-bottom: var(--spacing-20);
+    }
+
+    /* Segment */
+    .segment {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--color-bg-segment);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-4);
+      margin-bottom: var(--spacing-24);
+    }
+
+    .segment-item {
+      padding: var(--spacing-6) var(--spacing-12);
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-body);
+      line-height: var(--line-height-default);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .segment-item.active {
+      background-color: var(--color-bg-white-opaque);
+      color: var(--color-text-primary);
+    }
+
+    .segment-item:not(.active) {
+      color: var(--color-text-placeholder);
+    }
+
+    .segment-item:hover:not(.active) {
+      background-color: var(--color-bg-segment-hover);
+    }
+
+    /* Section */
+    .section {
+      margin-bottom: var(--spacing-32);
+    }
+
+    .section-title {
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-h3);
+      font-weight: var(--font-weight-extrabold);
+      color: var(--color-text-primary);
+      margin-bottom: var(--spacing-16);
+    }
+
+    .section-content {
+      background-color: var(--color-bg-gray-light);
+      padding: var(--spacing-24);
+      border-radius: var(--radius-md);
+    }
+
+    /* Form Row */
+    .form-row {
+      display: flex;
+      gap: var(--spacing-24);
+      margin-bottom: var(--spacing-16);
+    }
+
+    .form-col {
+      flex: 1;
+    }
+
+    .form-col-2 {
+      flex: 2;
+    }
+
+    /* Label */
+    .label {
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-body);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-primary);
+      margin-bottom: var(--spacing-8);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-4);
+    }
+
+    .label-required {
+      color: var(--color-error);
+    }
+
+    /* Textfield */
+    .textfield {
+      position: relative;
+      width: 100%;
+    }
+
+    .textfield-box {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-4);
+      height: 32px;
+      padding: var(--spacing-6) var(--spacing-8);
+      border-radius: var(--radius-md);
+      border: var(--border-width-thin) solid var(--color-bg-disabled);
+      background-color: var(--color-bg-white-opaque);
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .textfield-box.default {
+      background-color: var(--color-bg-white-opaque);
+      border: var(--border-width-thin) solid var(--color-bg-disabled);
+    }
+
+    .textfield-box.default:hover {
+      border-color: var(--color-primary-dark);
+    }
+
+    .textfield-box.active {
+      background-color: var(--color-bg-white-opaque);
+      border: var(--border-width-thin) solid var(--color-bg-disabled);
+    }
+
+    .textfield-box.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: -1px;
+      right: -1px;
+      height: var(--border-width-thick);
+      background-color: var(--color-primary-dark);
+    }
+
+    .textfield-box.error {
+      background-color: var(--color-bg-white-opaque);
+      border: var(--border-width-thin) solid var(--color-bg-disabled);
+    }
+
+    .textfield-box.error::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: -1px;
+      right: -1px;
+      height: var(--border-width-thick);
+      background-color: var(--color-error);
+    }
+
+    .textfield-box.disable {
+      background-color: var(--color-bg-disabled);
+      border: var(--border-width-thin) solid var(--color-bg-disabled);
+      cursor: not-allowed;
+    }
+
+    .textfield-box.notice {
+      background-color: var(--color-bg-notice);
+      border: var(--border-width-thin) solid var(--color-bg-disabled);
+    }
+
+    .textfield-box.notice:hover {
+      border-color: var(--color-primary-dark);
+    }
+
+    .textfield-box.viewonly {
+      background-color: var(--color-bg-white-opaque);
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      border-bottom: var(--border-width-thin) solid var(--color-bg-disabled);
+      border-radius: 0;
+    }
+
+    .textfield-box.viewonly:hover {
+      border-bottom-color: var(--color-primary-dark);
+    }
+
+    .textfield-input {
+      flex: 1;
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-body);
+      line-height: var(--line-height-default);
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--color-text-primary);
+      min-width: 0;
+    }
+
+    .textfield-input::placeholder {
+      color: var(--color-text-placeholder);
+    }
+
+    .textfield-description {
+      display: flex;
+      gap: var(--spacing-4);
+      align-items: center;
+      min-height: 18px;
+      margin-top: var(--spacing-4);
+    }
+
+    .textfield-description.error {
+      color: var(--color-error);
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-small);
+    }
+
+    .textfield-description.default {
+      color: var(--color-text-primary);
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-small);
+    }
+
+    /* Dropdown */
+    .dropdown {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .dropdown-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 32px;
+      padding: var(--spacing-6) var(--spacing-8);
+      border-radius: var(--radius-md);
+      border: var(--border-width-thin) solid var(--color-bg-disabled);
+      background-color: var(--color-bg-white-opaque);
+      min-width: 270px;
+      transition: border-color 0.2s;
+    }
+
+    .dropdown-box:hover {
+      border-color: var(--color-primary-dark);
+    }
+
+    .dropdown-text {
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-body);
+      line-height: var(--line-height-default);
+      color: var(--color-text-placeholder);
+    }
+
+    .dropdown-text.selected {
+      color: var(--color-text-primary);
+    }
+
+    .dropdown-icon {
+      width: 16px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-placeholder);
+    }
+
+    .dropdown-loading {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-8);
+      padding: var(--spacing-6) var(--spacing-4);
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--color-text-placeholder);
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Dropdown Menu */
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background-color: var(--color-bg-white);
+      border: var(--border-width-thin) solid var(--color-bg-disabled);
+      border-radius: var(--radius-md);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      z-index: 100;
+      display: none;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .dropdown-menu.open {
+      display: block;
+      animation: fadeIn 0.15s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacing-8) var(--spacing-10);
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-body);
+      line-height: var(--line-height-default);
+      color: var(--color-text-primary);
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .dropdown-item:hover {
+      background-color: var(--color-bg-selected);
+    }
+
+    .dropdown-item.selected {
+      background-color: var(--color-bg-selected);
+      color: var(--color-text-primary);
+    }
+
+    .dropdown-item.selected::after {
+      content: '✓';
+      color: var(--color-primary-dark);
+      font-weight: var(--font-weight-bold);
+    }
+
+    .dropdown-item.placeholder {
+      color: var(--color-text-placeholder);
+    }
+
+    .dropdown-box.active {
+      border-color: var(--color-primary-dark);
+    }
+
+    .dropdown-box.active .dropdown-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Button */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-8);
+      padding: var(--spacing-6) var(--spacing-8);
+      border-radius: var(--radius-md);
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-body);
+      line-height: var(--line-height-default);
+      font-weight: var(--font-weight-regular);
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .button-primary {
+      background: linear-gradient(180deg, var(--color-gradient-primary-start) 0%, var(--color-gradient-primary-end) 88%);
+      color: var(--color-text-primary);
+    }
+
+    .button-primary:hover {
+      background: var(--color-primary-dark);
+    }
+
+    .button-secondary {
+      background: linear-gradient(180deg, var(--color-gradient-secondary-start) 0%, var(--color-gradient-secondary-end) 88%);
+      color: var(--color-text-primary);
+      border: var(--border-width-thin) solid rgba(0, 0, 0, 0.1);
+    }
+
+    .button-secondary:hover {
+      background: linear-gradient(180deg, var(--color-bg-gray-light) 0%, var(--color-bg-gray) 88%);
+      border-color: rgba(0, 0, 0, 0.1);
+    }
+
+    .button-black:hover {
+      opacity: 0.9;
+    }
+
+    .button-red:hover {
+      opacity: 0.9;
+    }
+
+    .button-black {
+      background: linear-gradient(180deg, var(--color-gradient-black-start) 0%, var(--color-gradient-black-end) 88%);
+      color: var(--color-bg-white);
+    }
+
+    .button-red {
+      background: linear-gradient(180deg, var(--color-gradient-red-start) 0%, var(--color-gradient-red-end) 88%);
+      color: var(--color-bg-white);
+    }
+
+    .button-disable {
+      background-color: var(--color-bg-disabled);
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+    }
+
+    .button-link {
+      background: none;
+      color: var(--color-link);
+      padding: var(--spacing-6) 0;
+    }
+
+    .button-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Hover State Simulated Class */
+    .btn-hover.button-primary {
+      background: var(--color-primary-dark);
+    }
+    .btn-hover.button-secondary {
+      background: linear-gradient(180deg, var(--color-bg-gray-light) 0%, var(--color-bg-gray) 88%);
+      border-color: rgba(0, 0, 0, 0.1);
+    }
+    .btn-hover.button-black,
+    .btn-hover.button-red,
+    .btn-hover.button-blue,
+    .btn-hover.button-purple {
+      opacity: 0.9;
+    }
+    .btn-hover.button-green,
+    .btn-hover.button-yellow {
+      opacity: 0.85;
+    }
+    .btn-hover.button-link {
+      text-decoration: underline;
+    }
+
+    /* Press State Simulated Class */
+    .btn-press.button-primary {
+      background: var(--color-primary-hover);
+      transform: scale(0.98);
+    }
+    .btn-press.button-secondary {
+      background: linear-gradient(180deg, var(--color-bg-white) 0%, var(--color-gradient-secondary-end) 88%);
+      transform: scale(0.98);
+    }
+    .btn-press.button-black {
+      background: var(--color-gradient-black-end);
+      transform: scale(0.98);
+      opacity: 0.8;
+    }
+    .btn-press.button-red {
+      background: var(--color-gradient-red-end);
+      transform: scale(0.98);
+      opacity: 0.8;
+    }
+    .btn-press.button-blue {
+      background: var(--color-gradient-blue-end);
+      transform: scale(0.98);
+      opacity: 0.8;
+    }
+    .btn-press.button-purple {
+      background: var(--color-gradient-purple-end);
+      transform: scale(0.98);
+      opacity: 0.8;
+    }
+    .btn-press.button-green {
+      background: var(--color-gradient-green-end);
+      transform: scale(0.98);
+      opacity: 0.85;
+    }
+    .btn-press.button-yellow {
+      background: var(--color-gradient-yellow-end);
+      transform: scale(0.98);
+      opacity: 0.85;
+    }
+
+    .button-icon {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Checkbox */
+    .checkbox {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-8);
+      cursor: pointer;
+    }
+
+    .checkbox-box {
+      width: 16px;
+      height: 16px;
+      border: var(--border-width-thin) solid var(--color-primary-dark);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .checkbox-box.checked {
+      background-color: var(--color-primary-dark);
+    }
+
+    .checkbox-box:not(.disable):hover {
+      background-color: var(--color-bg-selected);
+      border-color: var(--color-primary-dark);
+    }
+
+    .checkbox-box.checked:hover {
+      background-color: var(--color-primary);
+    }
+
+    .checkbox-box.checked::after {
+      content: '✓';
+      color: var(--color-bg-white);
+      font-size: var(--font-size-small);
+      font-weight: var(--font-weight-bold);
+    }
+
+    .checkbox-box.disable {
+      background-color: var(--color-bg-gray-dark);
+      border-color: var(--color-bg-gray-dark);
+    }
+
+    .checkbox-label {
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-body);
+      line-height: var(--line-height-default);
+      color: var(--color-text-primary);
+    }
+
+    /* Radio */
+    .radio-group {
+      display: flex;
+      gap: var(--spacing-16);
+    }
+
+    .radio {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-8);
+      cursor: pointer;
+    }
+
+    .radio-box {
+      width: 16px;
+      height: 16px;
+      border: var(--border-width-thin) solid var(--color-primary-dark);
+      border-radius: var(--radius-round);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .radio-box.checked {
+      border-color: var(--color-primary-dark);
+    }
+
+    .radio-box:not(.disable):hover {
+      background-color: var(--color-bg-selected);
+      border-color: var(--color-primary-dark);
+    }
+
+    .radio-box.checked:hover {
+      border-color: var(--color-primary);
+    }
+
+    .radio-box.checked::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      background-color: var(--color-primary-dark);
+      border-radius: 50%;
+    }
+
+    .radio-label {
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-body);
+      line-height: var(--line-height-default);
+      color: var(--color-text-primary);
+    }
+
+    /* Table */
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--spacing-24);
+    }
+
+    .table-header {
+      background-color: var(--color-bg-gray-light);
+    }
+
+    .table-header-cell {
+      padding: var(--spacing-12) var(--spacing-16);
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-body);
+      font-weight: var(--font-weight-extrabold);
+      color: var(--color-text-primary);
+      text-align: left;
+      border-bottom: var(--border-width-thin) solid var(--color-bg-gray-medium);
+    }
+
+    .table-header-cell.right {
+      text-align: right;
+    }
+
+    .table-row {
+      background-color: var(--color-bg-white);
+      transition: background-color 0.2s;
+    }
+
+    .table-row:hover {
+      background-color: var(--color-bg-selected);
+    }
+
+    .table-row:nth-child(even) {
+      background-color: var(--color-bg-gray-light);
+    }
+
+    .table-row:nth-child(even):hover {
+      background-color: var(--color-bg-selected);
+    }
+
+    .table-cell {
+      padding: var(--spacing-12) var(--spacing-16);
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-body);
+      font-weight: var(--font-weight-regular);
+      color: var(--color-text-primary);
+      border-bottom: var(--border-width-thin) solid var(--color-bg-gray-medium);
+    }
+
+    .table-cell.right {
+      text-align: right;
+    }
+
+    .table-action {
+      display: flex;
+      gap: var(--spacing-8);
+    }
+
+    .table-action-icon {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+
+    .table-action-icon:hover {
+      opacity: 1;
+    }
+
+    /* Button Press State */
+    .button.button-primary.press,
+    .button.button-secondary.press,
+    .button.button-black.press,
+    .button.button-red.press,
+    .button.button-blue.press,
+    .button.button-purple.press,
+    .button.button-green.press,
+    .button.button-yellow.press {
+      transform: scale(0.98);
+      opacity: 0.8;
+    }
+
+    /* Checkbox Undesired State */
+    .checkbox-box.undesired::after {
+      content: '−';
+      color: var(--color-text-primary);
+      font-size: var(--font-size-h3);
+      font-weight: var(--font-weight-bold);
+    }
+
+    /* Checkbox Error State */
+    .checkbox-box.error {
+      background-color: var(--color-error);
+      border-color: var(--color-error);
+    }
+
+    .checkbox-box.error::after {
+      content: '✓';
+      color: var(--color-bg-white);
+    }
+
+    /* Radio Error State */
+    .radio-box.error {
+      border-color: var(--color-error);
+    }
+
+    /* Radio Disable State */
+    .radio-box.disable {
+      background-color: var(--color-bg-gray-dark);
+      border-color: var(--color-bg-gray-dark);
+      cursor: not-allowed;
+    }
+
+    .radio-box.disable.checked {
+      border-color: var(--color-bg-gray-dark);
+    }
+
+    .radio-box.disable.checked::after {
+      background-color: var(--color-text-disabled);
+    }
+
+    .radio-label.disabled {
+      color: var(--color-text-disabled);
+    }
+
+    /* Additional Button Colors */
+    .button-blue {
+      background: linear-gradient(180deg, var(--color-gradient-blue-start) 0%, var(--color-gradient-blue-end) 88%);
+      color: var(--color-bg-white);
+    }
+
+    .button-purple {
+      background: linear-gradient(180deg, var(--color-gradient-purple-start) 0%, var(--color-gradient-purple-end) 88%);
+      color: var(--color-bg-white);
+    }
+
+    .button-green {
+      background: linear-gradient(180deg, var(--color-gradient-green-start) 0%, var(--color-gradient-green-end) 88%);
+      color: var(--color-text-primary);
+    }
+
+    .button-yellow {
+      background: linear-gradient(180deg, var(--color-gradient-yellow-start) 0%, var(--color-gradient-yellow-end) 88%);
+      color: var(--color-text-primary);
+    }
+
+    /* Textfield Notice Disable */
+    .textfield-box.notice-disable {
+      background-color: var(--color-bg-notice);
+      border: none;
+      cursor: not-allowed;
+    }
+
+    /* Dropdown States */
+    .dropdown-double-line {
+      min-height: 48px;
+      padding: var(--spacing-8) var(--spacing-8);
+    }
+
+    .dropdown-double-line .dropdown-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--spacing-2);
+    }
+
+    .dropdown-double-line .dropdown-description {
+      font-size: var(--font-size-small);
+      color: var(--color-text-placeholder);
+    }
+
+    .dropdown-checkmark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dropdown-icon-wrapper {
+      display: flex;
+      gap: var(--spacing-4);
+    }
+
+    .dropdown-with-icon .dropdown-box {
+      align-items: center;
+    }
+
+    .dropdown-with-icon .dropdown-icon-wrapper {
+      margin-left: auto;
+    }
+
+    /* States Grid */
+    .states-grid {
+      display: grid;
+      gap: var(--spacing-16);
+    }
+
+    .states-grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .states-grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .states-grid-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .state-item {
+      background-color: var(--color-bg-gray-light);
+      padding: var(--spacing-12);
+      border-radius: var(--radius-md);
+    }
+
+    .state-item-label {
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-small);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-disabled);
+      margin-bottom: var(--spacing-8);
+      text-transform: uppercase;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: var(--spacing-48) var(--spacing-24);
+    }
+
+    .empty-icon {
+      font-size: 48px;
+      color: var(--color-text-placeholder);
+      margin-bottom: var(--spacing-16);
+    }
+
+    .empty-text {
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-body);
+      color: var(--color-text-placeholder);
+      line-height: var(--line-height-default);
+    }
+
+    /* Error Banner */
+    .error-banner {
+      background-color: var(--color-bg-pink);
+      border-left: var(--border-width-thick) solid var(--color-error);
+      padding: var(--spacing-12) var(--spacing-16);
+      margin-bottom: var(--spacing-24);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-12);
+    }
+
+    .error-icon {
+      color: var(--color-error);
+      font-size: 20px;
+    }
+
+    .error-text {
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-body);
+      color: var(--color-text-primary);
+      line-height: var(--line-height-default);
+    }
+
+    /* States Section */
+    .states-section {
+      margin-top: var(--spacing-32);
+    }
+
+    .state-group {
+      margin-bottom: var(--spacing-24);
+    }
+
+    .state-label {
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-small);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-disabled);
+      margin-bottom: var(--spacing-8);
+      text-transform: uppercase;
+    }
+
+    .button-group {
+      display: flex;
+      gap: var(--spacing-12);
+      justify-content: flex-end;
+      margin-top: var(--spacing-24);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+      <a href="#" class="breadcrumb-item">หน้าแรก</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="#" class="breadcrumb-item">แบบฟอร์ม</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Mockup Form</span>
+    </nav>
+
+    <!-- Page Title -->
+    <h1 class="page-title">แบบฟอร์มตัวอย่าง</h1>
+
+    <!-- Segment Tabs -->
+    <div class="segment">
+      <div class="segment-item active">ข้อมูลทั่วไป</div>
+      <div class="segment-item">ข้อมูลเพิ่มเติม</div>
+      <div class="segment-item">เอกสารแนบ</div>
+    </div>
+
+    <!-- Error Banner -->
+    <div class="error-banner">
+      <span class="error-icon">!</span>
+      <span class="error-text">กรุณาตรวจสอบข้อมูลที่กรอกให้ครบถูกต้อง</span>
+    </div>
+
+    <!-- Section 1: General Information -->
+    <section class="section">
+      <h2 class="section-title">ข้อมูลทั่วไป</h2>
+      <div class="section-content">
+        <div class="form-row">
+          <div class="form-col">
+            <div class="label">
+              ชื่อบริษัท
+              <span class="label-required">*</span>
+            </div>
+            <div class="textfield">
+              <div class="textfield-box default">
+                <input type="text" class="textfield-input" placeholder="ex. สุดด ทองมา">
+              </div>
+              <div class="textfield-description default">
+                ชื่อบริษัทตามทะเบียนบัญชี
+              </div>
+            </div>
+          </div>
+          <div class="form-col">
+            <div class="label">เลขทะเบียนบัญชี</div>
+            <div class="textfield">
+              <div class="textfield-box viewonly">
+                <input type="text" class="textfield-input" value="0105551111111" readonly>
+              </div>
+              <div class="textfield-description default">
+                ระบบจะสร้างให้อัตโนมัติ
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-col">
+            <div class="label">
+              ที่อยู่
+              <span class="label-required">*</span>
+            </div>
+            <div class="textfield">
+              <div class="textfield-box default" data-state="default">
+                <input type="text" class="textfield-input" placeholder="ex. 123/45 ถนน.เอกชัย">
+              </div>
+              <div class="textfield-description default">
+                ระบุที่อยู่ปัจจุบัน
+              </div>
+            </div>
+          </div>
+          <div class="form-col">
+            <div class="label">
+              เบอร์โทรศัพท์
+              <span class="label-required">*</span>
+            </div>
+            <div class="textfield">
+              <div class="textfield-box default" data-state="default">
+                <input type="text" class="textfield-input" placeholder="ex. 02-123-4567">
+              </div>
+              <div class="textfield-description default" data-description="คำขยาย">
+                เบอร์โทรศัพท์ 10 หลัก
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-col">
+            <div class="label">สถานะ</div>
+            <div class="textfield">
+              <div class="textfield-box default" data-state="default">
+                <input type="text" class="textfield-input" placeholder="ระบุสถานะ..." readonly disabled>
+              </div>
+              <div class="textfield-description default">
+                ระบบจะตั้งสถานะอัตโนมัติ
+              </div>
+            </div>
+          </div>
+          <div class="form-col">
+            <div class="label">หมายเหตุ</div>
+            <div class="textfield">
+              <div class="textfield-box default" data-state="default">
+                <input type="text" class="textfield-input" placeholder="เพิ่มข้อมูลเพิ่มเติม...">
+              </div>
+              <div class="textfield-description default" data-description="คำขยาย">
+                ข้อมูลนี้จะถูกบันทึกไปยังระบบ
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Dropdown & Selection -->
+    <section class="section">
+      <h2 class="section-title">ข้อมูลเพิ่มเติม</h2>
+      <div class="section-content">
+        <div class="form-row">
+          <div class="form-col">
+            <div class="label">
+              ผู้บริหาร
+              <span class="label-required">*</span>
+            </div>
+            <div class="dropdown" data-dropdown="main">
+              <div class="dropdown-box">
+                <span class="dropdown-text">--- เลือกผู้บริหาร ---</span>
+                <span class="dropdown-icon">▼</span>
+              </div>
+              <div class="dropdown-menu">
+                <div class="dropdown-item" data-value="somchai">สมชาย</div>
+                <div class="dropdown-item" data-value="wichai">วิชัย</div>
+                <div class="dropdown-item" data-value="napha">นภา</div>
+                <div class="dropdown-item" data-value="suda">สุดา</div>
+              </div>
+            </div>
+          </div>
+          <div class="form-col">
+            <div class="label">สถานะการอนุมัติ</div>
+            <div class="dropdown" data-dropdown="main">
+              <div class="dropdown-box">
+                <span class="dropdown-text">--- เลือกสถานะ ---</span>
+                <span class="dropdown-icon">▼</span>
+              </div>
+              <div class="dropdown-menu">
+                <div class="dropdown-item" data-value="approved">อนุมัติ</div>
+                <div class="dropdown-item" data-value="pending">รออนุมัติ</div>
+                <div class="dropdown-item" data-value="rejected">ปฏิเสธ</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-col">
+            <div class="label">กำลังโหลดข้อมูล...</div>
+            <div class="dropdown-loading">
+              <div class="spinner"></div>
+              <span class="dropdown-text">กำลังโหลดข้อมูล...</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-col">
+            <div class="label">ตัวเลือก</div>
+            <div class="checkbox">
+              <div class="checkbox-box" data-state="default"></div>
+              <span class="checkbox-label">ส่ง approve อัตโนมัติ</span>
+            </div>
+            <div class="checkbox">
+              <div class="checkbox-box" data-state="default"></div>
+              <span class="checkbox-label">ส่ง email แจ้งเตือน</span>
+            </div>
+            <div class="checkbox">
+              <div class="checkbox-box disable"></div>
+              <span class="checkbox-label" style="color: var(--color-text-disabled);">ตัวเลือกถูกปิดใช้งาน</span>
+            </div>
+          </div>
+          <div class="form-col">
+            <div class="label">เลือกหนึ่ง</div>
+            <div class="radio-group" data-group="main">
+              <label class="radio">
+                <div class="radio-box" data-state="default"></div>
+                <span class="radio-label">หน้าแรก</span>
+              </label>
+              <label class="radio">
+                <div class="radio-box" data-state="default"></div>
+                <span class="radio-label">หน้าสอง</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Table -->
+    <section class="section">
+      <h2 class="section-title">รายการข้อมูล</h2>
+      <table class="table">
+        <thead>
+          <tr class="table-header">
+            <th class="table-header-cell">
+              <div class="checkbox-box" id="check-all-checkbox" role="checkbox" aria-checked="false" tabindex="0"></div>
+            </th>
+            <th class="table-header-cell">ชื่อเอกสาร</th>
+            <th class="table-header-cell">ประเภท</th>
+            <th class="table-header-cell">ขนาด</th>
+            <th class="table-header-cell">วันที่</th>
+            <th class="table-header-cell right">ขนาด (ไฟล์)</th>
+            <th class="table-header-cell">สถานะ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="table-row">
+            <td class="table-cell"><div class="checkbox-box checked"></div></td>
+            <td class="table-cell">เอกสารข้อมูลบริษัท.pdf</td>
+            <td class="table-cell">PDF</td>
+            <td class="table-cell">2.5 MB</td>
+            <td class="table-cell">30 เมษายน 2567</td>
+            <td class="table-cell right">2.5 MB</td>
+            <td class="table-cell">อนุมัติ</td>
+          </tr>
+          <tr class="table-row">
+            <td class="table-cell"><div class="checkbox-box"></div></td>
+            <td class="table-cell">รูปภาพโลโก้</td>
+            <td class="table-cell">JPG</td>
+            <td class="table-cell">1.2 MB</td>
+            <td class="table-cell">29 เมษายน 2567</td>
+            <td class="table-cell right">1.2 MB</td>
+            <td class="table-cell">รออนุมัติ</td>
+          </tr>
+          <tr class="table-row">
+            <td class="table-cell"><div class="checkbox-box disable"></div></td>
+            <td class="table-cell" style="color: var(--color-text-disabled);">สัญญาประกาศ.docx</td>
+            <td class="table-cell" style="color: var(--color-text-disabled);">DOCX</td>
+            <td class="table-cell" style="color: var(--color-text-disabled);">0.8 MB</td>
+            <td class="table-cell" style="color: var(--color-text-disabled);">28 เมษายน 2567</td>
+            <td class="table-cell right" style="color: var(--color-text-disabled);">0.8 MB</td>
+            <td class="table-cell" style="color: var(--color-text-disabled);">ถูกปฏิเสธ</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Empty State -->
+      <div class="empty-state">
+        <div class="empty-icon">📁</div>
+        <div class="empty-text">ยังไม่มีข้อมูลแนบ</div>
+      </div>
+    </section>
+
+    <!-- Form Action Buttons -->
+    <div class="button-group">
+      <button type="button" class="button button-secondary" id="btn-back">
+        ย้อนกลับ
+      </button>
+      <button type="button" class="button button-primary" id="btn-save">
+        บันทึก
+      </button>
+    </div>
+
+    <!-- Interactive Script -->
+    <script>
+      // Toggle checkbox states on click
+      document.querySelectorAll('.checkbox').forEach(checkbox => {
+        checkbox.addEventListener('click', function(e) {
+          const box = this.querySelector('.checkbox-box');
+          if (box.classList.contains('disable') || box.classList.contains('error')) return;
+
+          // Toggle between checked, unchecked, undesired
+          if (box.classList.contains('checked')) {
+            box.classList.remove('checked');
+            box.classList.add('undesired');
+          } else if (box.classList.contains('undesired')) {
+            box.classList.remove('undesired');
+          } else {
+            box.classList.add('checked');
+          }
+        });
+      });
+
+      // Toggle radio states on click
+      document.querySelectorAll('.radio-group').forEach(group => {
+        group.querySelectorAll('.radio').forEach(radio => {
+          radio.addEventListener('click', function(e) {
+            const box = this.querySelector('.radio-box');
+            if (box.classList.contains('disable') || box.classList.contains('error')) return;
+
+            // Real radio behavior: only one can be checked in a group
+            const allBoxes = group.querySelectorAll('.radio-box');
+            allBoxes.forEach(b => b.classList.remove('checked'));
+            box.classList.add('checked');
+          });
+        });
+      });
+
+      // Handle radio buttons in States section (not in radio-group)
+      document.querySelectorAll('.state-item .radio').forEach(radio => {
+        radio.addEventListener('click', function(e) {
+          const box = this.querySelector('.radio-box');
+          if (box.classList.contains('disable') || box.classList.contains('error')) return;
+
+          // Toggle this radio only (demo mode - not real radio behavior)
+          if (box.classList.contains('checked')) {
+            box.classList.remove('checked');
+          } else {
+            box.classList.add('checked');
+          }
+        });
+      });
+
+      // Handle main form dropdowns - toggle menu and selection
+      document.querySelectorAll('.dropdown[data-dropdown="main"]').forEach(dropdown => {
+        const box = dropdown.querySelector('.dropdown-box');
+        const text = dropdown.querySelector('.dropdown-text');
+        const menu = dropdown.querySelector('.dropdown-menu');
+        const items = menu.querySelectorAll('.dropdown-item');
+
+        // Toggle dropdown menu
+        box.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const isOpen = menu.classList.contains('open');
+
+          // Close all other dropdowns
+          document.querySelectorAll('.dropdown-menu.open').forEach(m => {
+            if (m !== menu) {
+              m.classList.remove('open');
+              m.parentElement.querySelector('.dropdown-box').classList.remove('active');
+            }
+          });
+
+          // Toggle this dropdown
+          if (isOpen) {
+            menu.classList.remove('open');
+            box.classList.remove('active');
+          } else {
+            menu.classList.add('open');
+            box.classList.add('active');
+          }
+        });
+
+        // Handle item selection
+        items.forEach(item => {
+          item.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const value = this.getAttribute('data-value');
+            const itemText = this.textContent;
+
+            // Update selected state in menu
+            items.forEach(i => i.classList.remove('selected'));
+            this.classList.add('selected');
+
+            // Update dropdown box text
+            text.textContent = itemText;
+            text.classList.add('selected');
+
+            // Close menu
+            menu.classList.remove('open');
+            box.classList.remove('active');
+          });
+        });
+      });
+
+      // Close dropdowns when clicking outside
+      document.addEventListener('click', function() {
+        document.querySelectorAll('.dropdown-menu.open').forEach(menu => {
+          menu.classList.remove('open');
+          menu.parentElement.querySelector('.dropdown-box').classList.remove('active');
+        });
+      });
+
+      // Toggle textfield focus states on click
+      document.querySelectorAll('.textfield-box.default, .textfield-box.notice, .textfield-box.viewonly, .textfield-box.error').forEach(box => {
+        box.addEventListener('click', function() {
+          if (this.classList.contains('disable') || this.querySelector('input').readOnly) return;
+          this.classList.remove('default', 'notice', 'viewonly', 'error');
+          this.classList.add('active');
+        });
+      });
+
+      document.querySelectorAll('.textfield-input').forEach(input => {
+        input.addEventListener('blur', function() {
+          const box = this.parentElement;
+          if (!this.value) {
+            box.classList.remove('active');
+            box.classList.add('default');
+          }
+        });
+      });
+
+      // Button toggle for demonstration
+      document.querySelectorAll('.state-item button').forEach(btn => {
+        if (!btn.classList.contains('button-disable')) {
+          btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            // Add press effect temporarily
+            this.classList.add('btn-press');
+            setTimeout(() => {
+              this.classList.remove('btn-press');
+            }, 150);
+          });
+        }
+      });
+
+      // Form action buttons
+      const btnSave = document.getElementById('btn-save');
+      const btnBack = document.getElementById('btn-back');
+
+      // Save button - Primary action
+      if (btnSave) {
+        btnSave.addEventListener('click', function(e) {
+          e.preventDefault();
+          // Add press effect
+          this.classList.add('btn-press');
+          setTimeout(() => this.classList.remove('btn-press'), 150);
+          // TODO: Add save logic here
+          console.log('บันทึก button clicked');
+        });
+      }
+
+      // Back button - Secondary action
+      if (btnBack) {
+        btnBack.addEventListener('click', function(e) {
+          e.preventDefault();
+          // Add press effect
+          this.classList.add('btn-press');
+          setTimeout(() => this.classList.remove('btn-press'), 150);
+          // TODO: Add back/navigation logic here
+          console.log('ย้อนกลับ button clicked');
+        });
+      }
+
+      // Check all functionality
+      const checkAllCheckbox = document.getElementById('check-all-checkbox');
+      const rowCheckboxes = document.querySelectorAll('.table-row .checkbox-box:not(.disable)');
+
+      if (checkAllCheckbox) {
+        // Update header checkbox state based on row checkboxes
+        function updateHeaderCheckbox() {
+          const allChecked = Array.from(rowCheckboxes).every(box => box.classList.contains('checked'));
+          const someChecked = Array.from(rowCheckboxes).some(box => box.classList.contains('checked'));
+
+          if (allChecked) {
+            checkAllCheckbox.classList.add('checked');
+            checkAllCheckbox.setAttribute('aria-checked', 'true');
+          } else {
+            checkAllCheckbox.classList.remove('checked');
+            checkAllCheckbox.setAttribute('aria-checked', 'false');
+          }
+
+          // Handle undesired state (partially checked)
+          if (someChecked && !allChecked) {
+            checkAllCheckbox.classList.add('undesired');
+          } else {
+            checkAllCheckbox.classList.remove('undesired');
+          }
+        }
+
+        // Click handler for check all
+        checkAllCheckbox.addEventListener('click', function() {
+          const isChecked = !this.classList.contains('checked');
+          const isUndesired = this.classList.contains('undesired');
+
+          // If currently undesired (partially checked), check all
+          const shouldCheck = isChecked || isUndesired;
+
+          rowCheckboxes.forEach(box => {
+            if (shouldCheck) {
+              box.classList.add('checked');
+              box.classList.remove('undesired');
+            } else {
+              box.classList.remove('checked', 'undesired');
+            }
+          });
+
+          updateHeaderCheckbox();
+        });
+
+        // Keyboard support
+        checkAllCheckbox.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            this.click();
+          }
+        });
+
+        // Monitor row checkbox changes
+        const observer = new MutationObserver(updateHeaderCheckbox);
+        rowCheckboxes.forEach(box => observer.observe(box, { attributes: true, attributeFilter: ['class'] }));
+      }
+    </script>
+  </div>
+</body>
+</html>

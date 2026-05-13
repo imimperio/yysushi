@@ -1,0 +1,107 @@
+.menu-timeline-sub-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-4) var(--spacing-4);
+  padding-right: var(--spacing-4);
+  width: 194px;
+  border-radius: var(--radius-md);
+  position: relative;
+}
+
+.menu-timeline-sub-header--selected {
+  background-color: var(--color-bg-selected);
+}
+
+.menu-timeline-sub-header--disabled.menu-timeline-sub-header--selected {
+  background-color: var(--color-bg-overlay-light);
+}
+
+/* Bar Container */
+.menu-timeline-sub-header__bar-container {
+  position: absolute;
+  left: 6px;
+  top: -8px;
+  bottom: -8px;
+  width: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.menu-timeline-sub-header__bar-top,
+.menu-timeline-sub-header__bar-bottom {
+  flex: 1 0 0;
+  width: 100%;
+  min-height: 1px;
+  display: flex;
+  align-items: center;
+}
+
+.menu-timeline-sub-header__bar-top::after,
+.menu-timeline-sub-header__bar-bottom::after {
+  content: '';
+  flex: 1 0 0;
+  height: 100%;
+  background-color: var(--color-bg-disabled);
+}
+
+/* Status Wrapper */
+.menu-timeline-sub-header__status-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Small Status (Sub header) */
+.menu-timeline-sub-header__status-small {
+  width: var(--spacing-24);
+  height: var(--spacing-24);
+  position: relative;
+}
+
+.menu-timeline-sub-header__status-inner--enabled,
+.menu-timeline-sub-header__status-inner--disabled {
+  position: absolute;
+  width: var(--spacing-14);
+  height: var(--spacing-14);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.menu-timeline-sub-header__status-inner--disabled {
+  overflow: hidden;
+}
+
+/* Text */
+.menu-timeline-sub-header__text {
+  flex: 1 0 0;
+  min-width: 1px;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-default);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+.menu-timeline-sub-header__text--disabled {
+  color: var(--color-text-disabled);
+}
+
+/* Indicator */
+.menu-timeline-sub-header__indicator {
+  flex-shrink: 0;
+  width: var(--spacing-4);
+  height: 18px;
+  border-radius: var(--radius-sm);
+}
+
+.menu-timeline-sub-header__indicator--active {
+  background-color: var(--color-primary-dark);
+}
+
+.menu-timeline-sub-header__indicator--disabled {
+  background-color: var(--color-bg-disabled);
+}

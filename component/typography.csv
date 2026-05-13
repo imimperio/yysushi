@@ -1,0 +1,54 @@
+Component Name,Section,Content
+Typography,Content,https://www.figma.com/api/mcp/asset/b2eeb8ef-7607-4abf-b7c7-923f1bf93677
+Typography,Props,"- variant?: ""H1"" | ""H2"" | ""H3"" | ""Body"" | ""BodyStrike"" | ""BodyLink"" | ""BodyBold"" | ""BodySmall"" | ""BodySmallBold"" (default: ""Body"")
+- className?: string (optional additional classes)
+- children: React.ReactNode (text content to display)
+- color?: string (text color, default: #212121)
+- href?: string (for BodyLink variant - link URL)"
+Typography,Variants,"- H1: Sarabun Extrabold, 42px, line-height 145%, used for main headings
+- H2: Sarabun Extrabold, 28px, line-height 145%, used for subheadings
+- H3: Sarabun Extrabold, 21px, line-height 145%, used for section headings
+- Body: Sarabun Regular, 14px, line-height 145%, standard body text
+- BodyStrike: Sarabun Regular, 14px, line-height 145%, with line-through decoration
+- BodyLink: Sarabun Regular, 14px, line-height 145%, with underline decoration, used for navigation links
+- BodyBold: Sarabun Bold, 14px, line-height 145%, for emphasized text
+- BodySmall: Sarabun Regular, 10px, line-height 145%, small auxiliary text
+- BodySmallBold: Sarabun Extrabold, 10px, line-height 145%, for emphasized small text"
+Typography,Code,"type TypographyProps = {
+  variant?: ""H1"" | ""H2"" | ""H3"" | ""Body"" | ""BodyStrike"" | ""BodyLink"" | ""BodyBold"" | ""BodySmall"" | ""BodySmallBold"";
+  className?: string;
+  children: React.ReactNode;
+  color?: string;
+  href?: string;
+};
+
+export default function Typography({
+  variant = ""Body"",
+  className,
+  children,
+  color = ""#212121"",
+  href,
+}: TypographyProps) {
+  const baseClasses = ""font-['Sarabun:Regular',sans-serif] leading-[1.45] not-italic"";
+  const colorClass = color === ""#212121"" ? ""text-[#212121]"" : color.startsWith(""#"") ? `text-[${color}]` : color;
+
+  const variantClasses: Record<string, string> = {
+    H1: ""font-['Sarabun:ExtraBold',sans-serif] text-[42px]"",
+    H2: ""font-['Sarabun:ExtraBold',sans-serif] text-[28px]"",
+    H3: ""font-['Sarabun:ExtraBold',sans-serif] text-[21px]"",
+    Body: ""text-[14px]"",
+    BodyStrike: ""text-[14px] line-through decoration-solid [text-decoration-skip-ink:none]"",
+    BodyLink: ""text-[14px] underline decoration-solid [text-decoration-skip-ink:none]"",
+    BodyBold: ""font-['Sarabun:Bold',sans-serif] text-[14px]"",
+    BodySmall: ""text-[10px]"",
+    BodySmallBold: ""font-['Sarabun:ExtraBold',sans-serif] text-[10px]"",
+  };
+
+  const combinedClasses = `${baseClasses} ${variantClasses[variant]} ${colorClass} ${className || ''}`;
+
+  if (variant === ""BodyLink"" && href) {
+    return <a href={href} className={combinedClasses}>{children}</a>;
+  }
+
+  return <p className={combinedClasses}>{children}</p>;
+}"

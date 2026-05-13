@@ -1,0 +1,326 @@
+/* ============================================
+   DESIGN TOKENS
+   ============================================ */
+
+:root {
+/* ============================================
+   COLORS
+   ============================================ */
+
+/* Brand Colors */
+--color-primary: #ffcf36;
+--color-primary-dark: #fcb034;
+--color-primary-hover: #ffd200;
+--color-primary-light: #ffe366;
+--color-primary-lightest: #ffe466;
+--color-link: #00a7cc;
+--color-link-hover: #57c3db;
+
+/* Text Colors */
+--color-text-primary: #212121;
+--color-text-title: #212121;
+--color-text-placeholder: #9da6ad;
+--color-text-disabled: rgba(0, 0, 0, 0.35);
+--color-error: #c60651;
+--color-success-dark: #bfd728;
+--color-success-light: #d8e77e;
+
+/* Background Colors */
+--color-bg-white: #ffffff;
+--color-bg-white-opaque: rgba(255, 255, 255, 0.96);
+--color-bg-cyan-light: #f2fafc;
+--color-bg-header: #e5e5e6;
+--color-bg-gray-light: #fafafa;
+--color-bg-gray: #f5f5f5;
+--color-bg-gray-dark: #efefef;
+--color-bg-disabled: rgba(0, 0, 0, 0.1);
+--color-bg-overlay: rgba(0, 0, 0, 0.1);
+--color-bg-overlay-light: rgba(0, 0, 0, 0.06);
+--color-bg-selected: #fef4e9;
+--color-bg-notice: #fff6cc;
+--color-bg-tag-unselected: rgba(255, 210, 0, 0.3);
+--color-bg-tag-selected: #ffd200;
+--color-bg-tooltip: #5f6062;
+--color-bg-timeline-wip: #57c3db;
+--color-bg-pink: #C60651;
+--color-bg-pink-light: #ecacc4;
+--color-bg-gray-medium: #e1e2e6;
+
+/* Additional Colors */
+--color-bg-segment: rgba(0, 0, 0, 0.06);
+--color-bg-segment-hover: rgba(255, 255, 255, 0.5);
+--color-border-secondary: rgba(0, 0, 0, 0.1);
+--color-border-secondary-hover: rgba(0, 0, 0, 0.2);
+
+/* Gradient Colors - Button Variants */
+--color-gradient-primary-start: #ffcf36;
+--color-gradient-primary-end: #fcb034;
+--color-gradient-black-start: #97989b;
+--color-gradient-black-end: #646568;
+--color-gradient-red-start: #d9598a;
+--color-gradient-red-end: #c60651;
+--color-gradient-purple-start: #827cb6;
+--color-gradient-purple-end: #342b88;
+--color-gradient-blue-start: #57c3db;
+--color-gradient-blue-end: #00a7cc;
+--color-gradient-green-start: #d9e77e;
+--color-gradient-green-end: #bfd629;
+--color-gradient-yellow-start: #ffe366;
+--color-gradient-yellow-end: #ffd000;
+--color-gradient-secondary-start: #ffffff;
+--color-gradient-secondary-end: #efefef;
+
+/* ============================================
+   GRADIENT COLOR
+   ============================================ */
+
+/*
+Vertical gradients (top to bottom) with 88% stop position
+*/
+
+/* Primary (Yellow) */
+--gradient-primary-start: #ffcf36;
+--gradient-primary-end: #fcb034;
+
+/* Secondary (White to Gray) */
+--gradient-secondary-start: #ffffff;
+--gradient-secondary-end: #efefef;
+
+/* Green */
+--gradient-green-start: #d9e77e;
+--gradient-green-end: #bfd629;
+
+/* Yellow */
+--gradient-yellow-start: #ffe366;
+--gradient-yellow-end: #ffd000;
+
+/* Orange */
+--gradient-orange-start: #fab86b;
+--gradient-orange-end: #f68809;
+
+/* Sky Blue */
+--gradient-sky-blue-start: #57c3db;
+--gradient-sky-blue-end: #00a7cc;
+
+/* Purplish Blue */
+--gradient-purplish-blue-start: #827cb6;
+--gradient-purplish-blue-end: #342b88;
+
+/* Purplish Red */
+--gradient-purplish-red-start: #d9598b;
+--gradient-purplish-red-end: #c60651;
+
+/* Gray */
+--gradient-gray-start: #97989b;
+--gradient-gray-end: #646568;
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+
+/* Font Family */
+--font-family-base: 'Sarabun', sans-serif;
+
+/* Font Weights */
+--font-weight-regular: 400;
+--font-weight-bold: 700;
+--font-weight-extrabold: 800;
+
+/* Font Sizes */
+--font-size-h1: 42px;
+--font-size-h2: 28px;
+--font-size-h3: 21px;
+--font-size-body: 14px;
+--font-size-small: 10px;
+--font-size-action: 11px;
+
+/* Line Heights */
+--line-height-default: 1.45;
+--line-height-normal: normal;
+
+/* ============================================
+   SPACING
+   ============================================ */
+
+--spacing-2: 2px;
+--spacing-4: 4px;
+--spacing-6: 6px;
+--spacing-7: 7px;
+--spacing-8: 8px;
+--spacing-9: 9px;
+--spacing-10: 10px;
+--spacing-12: 12px;
+--spacing-16: 16px;
+--spacing-20: 20px;
+--spacing-24: 24px;
+--spacing-32: 32px;
+--spacing-40: 40px;
+--spacing-48: 48px;
+--spacing-98: 98px;
+
+/* ============================================
+   EFFECTS
+   ============================================ */
+
+/* Tag Colors */
+--color-bg-tag-selected: #fef4e9;
+
+/* Border Radius */
+--radius-sm: 2px;
+--radius-md: 4px;
+--radius-lg: 10px;
+--radius-pill: 20px;
+--radius-round: 40px;
+
+/* Border Width */
+--border-width-thin: 1px;
+--border-width-thick: 2px;
+
+/* Shadows */
+--shadow-modal: 0px 0px 8px 0px rgba(0, 0, 0, 0.1);
+
+/* Opacity (for reference in rgba values) */
+--opacity-overlay: 0.1;
+--opacity-overlay-light: 0.06;
+--opacity-disabled: 0.35;
+--opacity-white: 0.96;
+
+/* ============================================
+   DESIGN SYSTEM COLORS
+   ============================================ */
+
+/* ============================================
+   PRIMARY COLOR
+   ============================================ */
+
+/*
+| Color Name   | Hex Value | Usage |
+|--------------|-----------|-------|
+| SET Black    | #212121   | สีหลักของ Font และ icon |
+| SET Yellow   | #FCB034   | สีสำหรับตกแต่ง พื้นหลัง หรือเส้นตกแต่ง |
+| SET White    | #FFFFFF   | สีพื้นเมื่อมีเนื้อหาอยู่ด้านบน |
+*/
+
+--set-primary-black: #212121;
+--set-primary-yellow: #FCB034;
+--set-primary-white: #FFFFFF;
+
+/* ============================================
+   SECONDARY COLOR
+   ============================================ */
+
+/*
+| Color Name   | Hex Value |
+|--------------|-----------|
+| Middle Gray  | #5F6062   |
+| Light Gray   | #9DA6AD   |
+| SET Gold     | #B4975A   |
+*/
+
+--set-secondary-middle-gray: #5F6062;
+--set-secondary-light-gray: #9DA6AD;
+--set-secondary-gold: #B4975A;
+
+/* ============================================
+   ACCESSIBLE COLOR
+   ============================================ */
+
+/*
+| Color Name | Hex Value |
+|------------|-----------|
+| Blue       | #0064C5   |
+| Red        | #B60000   |
+| Green      | #006600   |
+| Orange     | #E55F14   |
+*/
+
+--set-accessible-blue: #0064C5;
+--set-accessible-red: #B60000;
+--set-accessible-green: #006600;
+--set-accessible-orange: #E55F14;
+
+/* ============================================
+   TRETIMARY COLOR
+   ============================================ */
+
+/*
+| Color           | 100        | 60         | 30         | 10         | 5          |
+|-----------------|------------|------------|------------|------------|------------|
+| Orange          | #F68809    | #FAB86B    | #FDE7CE    | #FEF4E9    | -          |
+| Yellow          | #FFD200    | #FFE466    | #FFF6CC    | #FFFBE5    | #FFFCF2    |
+| Yellow Green    | #BFD728    | #D8E77E    | #F2F7D4    | #F9FBEA    | -          |
+| Sky Blue        | #00A7CC    | #57C3DB    | #ABE1ED    | #D5F0F6    | #F2FAFC    |
+| Purplish Blue   | #332A86    | #827CB6    | #C2BFDB    | #E0DEED    | -          |
+| Purplish Red    | #C60651    | #D9598B    | #ECACC4    | #F6D5E2    | #FCF2F6    |
+| Gray            | #97989B    | #E5E5E6    | #F2F2F2    | #FBFBFB    | -          |
+*/
+
+/* Orange */
+--set-tretiary-orange-100: #F68809;
+--set-tretiary-orange-60: #FAB86B;
+--set-tretiary-orange-30: #FDE7CE;
+--set-tretiary-orange-10: #FEF4E9;
+
+/* Yellow */
+--set-tretiary-yellow-100: #FFD200;
+--set-tretiary-yellow-60: #FFE466;
+--set-tretiary-yellow-30: #FFF6CC;
+--set-tretiary-yellow-10: #FFFBE5;
+--set-tretiary-yellow-5: #FFFCF2;
+
+/* Yellow Green */
+--set-tretiary-yellow-green-100: #BFD728;
+--set-tretiary-yellow-green-60: #D8E77E;
+--set-tretiary-yellow-green-30: #F2F7D4;
+--set-tretiary-yellow-green-10: #F9FBEA;
+
+/* Sky Blue */
+--set-tretiary-sky-blue-100: #00A7CC;
+--set-tretiary-sky-blue-60: #57C3DB;
+--set-tretiary-sky-blue-30: #ABE1ED;
+--set-tretiary-sky-blue-10: #D5F0F6;
+--set-tretiary-sky-blue-5: #F2FAFC;
+
+/* Purplish Blue */
+--set-tretiary-purplish-blue-100: #332A86;
+--set-tretiary-purplish-blue-60: #827CB6;
+--set-tretiary-purplish-blue-30: #C2BFDB;
+--set-tretiary-purplish-blue-10: #E0DEED;
+
+/* Purplish Red */
+--set-tretiary-purplish-red-100: #C60651;
+--set-tretiary-purplish-red-60: #D9598B;
+--set-tretiary-purplish-red-30: #ECACC4;
+--set-tretiary-purplish-red-10: #F6D5E2;
+--set-tretiary-purplish-red-5: #FCF2F6;
+
+/* Gray */
+--set-tretiary-gray-60: #97989B;
+--set-tretiary-gray-30: #E5E5E6;
+--set-tretiary-gray-10: #F2F2F2;
+--set-tretiary-gray-5: #FBFBFB;
+
+/* ============================================
+   TRANSPARENT COLOR
+   ============================================ */
+
+/*
+| Color Name     | Hex Value |
+|----------------|-----------|
+| Yellow 30%     | #FFD200   |
+| Orange 40%     | #FCB034   |
+| White 80%      | #FFFFFF   |
+| White 96%      | #FFFFFF   |
+| Black 6%       | #000000   |
+| Black 10%      | #000000   |
+| Black 35%      | #000000   |
+*/
+
+--set-transparent-yellow-30: #FFD200;
+--set-transparent-orange-40: #FCB034;
+--set-transparent-white-80: #FFFFFF;
+--set-transparent-white-96: #FFFFFF;
+--set-transparent-black-6: #000000;
+--set-transparent-black-10: #000000;
+--set-transparent-black-35: #000000;
+}

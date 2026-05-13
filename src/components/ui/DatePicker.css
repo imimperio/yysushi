@@ -1,0 +1,187 @@
+/* ============================================
+   DATE PICKER COMPONENTS
+   ============================================ */
+
+/* Base styles using CSS variables from variables.css */
+
+/* Date Element */
+.date-element {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-4);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: var(--color-bg-white);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-default);
+  transition: background-color 0.2s ease;
+  overflow: hidden;
+}
+
+.date-element:hover:not(:disabled) {
+  background-color: var(--color-bg-selected);
+}
+
+.date-element:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+/* Weekday Label */
+.weekday-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-bg-tooltip);
+  line-height: var(--line-height-default);
+  text-align: center;
+  white-space: nowrap;
+  min-width: 28px;
+}
+
+.weekday-label span {
+  display: block;
+}
+
+/* Navigation Arrow */
+.navigation-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--spacing-20);
+  height: var(--spacing-20);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--color-text-primary);
+  border-radius: var(--radius-md);
+  transition: background-color 0.2s ease;
+  overflow: hidden;
+  padding: 0;
+}
+
+.navigation-arrow:hover {
+  background-color: var(--color-bg-gray);
+}
+
+.navigation-arrow svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Date Picker Header */
+.date-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 202px;
+  margin-bottom: var(--spacing-16);
+}
+
+.header-month-year {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-default);
+  white-space: nowrap;
+}
+
+.header-month-year span {
+  display: block;
+}
+
+/* Calendar Column */
+.calendar-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg-white);
+  gap: var(--spacing-4);
+}
+
+/* Calendar Grid */
+.calendar-grid {
+  display: flex;
+  gap: 1px;
+  align-items: flex-start;
+}
+
+/* Date Picker Main Container */
+.date-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--color-bg-white);
+  border: var(--border-width-thin) solid var(--color-bg-overlay);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-16);
+  box-shadow: var(--shadow-modal);
+  gap: var(--spacing-16);
+}
+
+/* ============================================
+   DATE ELEMENT VARIANTS
+   ============================================ */
+
+/* Selected state - Orange background */
+.date-element[aria-selected="true"],
+.date-element.selected {
+  background-color: var(--color-primary-dark);
+  color: var(--color-bg-white);
+}
+
+/* Gray/Disabled state */
+.date-element.disabled,
+.date-element[aria-disabled="true"] {
+  color: var(--color-text-placeholder);
+  cursor: not-allowed;
+}
+
+/* Red text (weekend/holiday) */
+.date-element.red-text {
+  color: var(--color-error);
+}
+
+.date-element.red-text[aria-selected="true"] {
+  background-color: var(--color-bg-pink-light);
+  color: var(--color-error);
+}
+
+/* Range selected state */
+.date-element.range-selected {
+  background-color: var(--color-bg-selected);
+  color: var(--color-error);
+}
+
+/* ============================================
+   RESPONSIVE STYLES
+   ============================================ */
+
+@media (max-width: 480px) {
+  .date-picker-header {
+    width: 100%;
+  }
+
+  .calendar-grid {
+    gap: 2px;
+  }
+
+  .date-element {
+    width: 24px;
+    height: 24px;
+  }
+}

@@ -1,0 +1,214 @@
+Component Name,Section,Content
+AttachedFileButton,Atom Layout,https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/0b04ee82-cb8f-490b-9b4b-457bb8b2570e/872b2027d66910b017cfe76a13f3b560.png?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1776921705&Signature=4VwMn9//vKZ4C7eb4mNStKF2n/w=
+AttachedFileButton,Props,"- className?: string
+- label?: string (optional label text, e.g., ""เอกสารแนบ"")
+- required?: boolean (show asterisk if true, default: false)
+- buttonText?: string (optional button text, e.g., ""เพิ่มเอกสารแนบ"")
+- description?: string (optional description text)
+- status?: ""Enable"" | ""Disable"" | ""Error"" (default: ""Enable"")
+- showButton?: boolean (if false, only show files, default: true)
+- files?: Array<{id: string; name: string; iconUrl: string}> (array of attached files)
+- accept?: string (file input accept attribute, e.g., "".pdf,.jpg,.png"")
+- multiple?: boolean (allow multiple file selection, default: true)
+- maxFiles?: number (maximum number of files)
+- onFilesChange?: (files: Array<{id: string; name: string; iconUrl: string; file: File}>) => void
+- onRemoveFile?: (id: string) => void"
+AttachedFileButton,Variants,"- status=""Enable"": Gradient background from-white to-[#efefef] with border, clickable
+- status=""Disable"": Gray background bg-[rgba(0,0,0,0.1)] with border, not clickable, gray text
+- status=""Error"": Red border border-[#c60651], clickable
+- Enable + Files: Button shown with file chips below (files have close buttons)
+- Disable + Files: Disabled button shown with file chips below (files have no close buttons)
+- Files Only (showButton=false): Only file chips displayed, no button"
+AttachedFileButton,Code,"import { useRef } from 'react';
+import FileChip from './file-chip';
+
+const imgIconLeft = ""https://www.figma.com/api/mcp/asset/d088c036-c3e8-47c1-a212-4404649368ff"";
+const imgIconLeft1 = ""https://www.figma.com/api/mcp/asset/9c975f22-4313-4652-8dfe-87ad01c477fe"";
+
+// File type icons from Figma design
+const xlsxIconUrl = ""https://www.figma.com/api/mcp/asset/2aef0407-921e-43bc-a7d2-e6566f2748d2"";
+const pdfIconUrl = ""https://www.figma.com/api/mcp/asset/0deb670a-5fd0-48d2-873f-19fc5fd699ee"";
+const docIconUrl = ""https://www.figma.com/api/mcp/asset/63c4c978-7014-4935-947e-c0fd91672181"";
+const jpgIconUrl = ""https://www.figma.com/api/mcp/asset/a25edb41-fca1-4977-bf3a-2cbc89369d40"";
+const defaultIconUrl = xlsxIconUrl; // Use xlsx icon as default
+
+// Helper function to get file icon based on extension
+function getFileIcon(fileName: string): string {
+  const ext = fileName.split('.').pop()?.toLowerCase() || '';
+  const iconMap: Record<string, string> = {
+    'xlsx': xlsxIconUrl,
+    'xls': xlsxIconUrl,
+    'pdf': pdfIconUrl,
+    'doc': docIconUrl,
+    'docx': docIconUrl,
+    'jpg': jpgIconUrl,
+    'jpeg': jpgIconUrl,
+    'png': jpgIconUrl,
+  };
+  return iconMap[ext] || defaultIconUrl;
+}
+
+type AttachedFileButtonProps = {
+  className?: string;
+  label?: string;
+  required?: boolean;
+  buttonText?: string;
+  description?: string;
+  status?: ""Enable"" | ""Disable"" | ""Error"";
+  showButton?: boolean;
+  files?: Array<{id: string; name: string; iconUrl: string}>;
+  accept?: string;
+  multiple?: boolean;
+  maxFiles?: number;
+  onFilesChange?: (files: Array<{id: string; name: string; iconUrl: string; file: File}>) => void;
+  onRemoveFile?: (id: string) => void;
+};
+
+export default function AttachedFileButton({
+  className,
+  label,
+  required = false,
+  buttonText,
+  description,
+  status = ""Enable"",
+  showButton = true,
+  files = [],
+  accept,
+  multiple = true,
+  maxFiles,
+  onFilesChange,
+  onRemoveFile,
+}: AttachedFileButtonProps) {
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // State flags following existing button pattern
+  const isEnable = status === ""Enable"";
+  const isDisable = status === ""Disable"";
+  const isError = status === ""Error"";
+
+  const handleButtonClick = () => {
+    if (isEnable && fileInputRef.current) {
+      fileInputRef.current.click();
+    }
+  };
+
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedFiles = Array.from(e.target.files || []);
+    if (selectedFiles.length === 0) return;
+
+    // Check maxFiles limit
+    if (maxFiles && files.length + selectedFiles.length > maxFiles) {
+      console.warn(`Cannot add more than ${maxFiles} files`);
+      return;
+    }
+
+    const newFiles = selectedFiles.map(file => ({
+      id: crypto.randomUUID(),
+      name: file.name,
+      iconUrl: getFileIcon(file.name),
+      file,
+    }));
+
+    const updatedFiles = [...files, ...newFiles];
+    onFilesChange?.(updatedFiles);
+
+    // Reset input so same file can be selected again if removed
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+  };
+
+  const handleRemoveFile = (id: string) => {
+    onRemoveFile?.(id);
+  };
+
+  // Determine button classes based on status
+  const getButtonClasses = () => {
+    if (isDisable) {
+      return 'bg-[rgba(0,0,0,0.1)] border border-[rgba(0,0,0,0.1)] border-solid content-stretch flex items-center overflow-clip px-[8px] py-[6px] relative rounded-[4px]';
+    }
+    if (isError) {
+      return 'bg-gradient-to-b border border-[#c60651] border-solid content-stretch flex items-center overflow-clip px-[8px] py-[6px] relative rounded-[4px] from-white to-[#efefef] to-[88.021%]';
+    }
+    return 'bg-gradient-to-b border border-[rgba(0,0,0,0.1)] border-solid content-stretch flex items-center overflow-clip px-[8px] py-[6px] relative rounded-[4px] from-white to-[#efefef] to-[88.021%]';
+  };
+
+  return (
+    <div className={className || ""content-stretch flex flex-col gap-[4px] items-start""}>
+      {/* Hidden file input */}
+      <input
+        type=""file""
+        ref={fileInputRef}
+        className=""hidden""
+        accept={accept}
+        multiple={multiple}
+        onChange={handleFileSelect}
+        disabled={isDisable}
+      />
+
+      {/* Label Section (optional) */}
+      {label && (
+        <div className=""content-stretch flex font-['Sarabun:Regular',sans-serif] items-center justify-center leading-[0] not-italic relative shrink-0 text-[14px] whitespace-nowrap"" data-name=""Label"">
+          <div className=""flex flex-col justify-center relative shrink-0 text-[#212121]"">
+            <p className=""leading-[1.45]"">{label}</p>
+          </div>
+          {required && (
+            <div className=""flex flex-col justify-center relative shrink-0 text-[#eb5757]"">
+              <p className=""leading-[1.45]"">*</p>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Button Section (conditional based on showButton) */}
+      {showButton && (
+        <div
+          className={isEnable ? `${getButtonClasses()} cursor-pointer` : getButtonClasses()}
+          onClick={handleButtonClick}
+          data-name=""Button""
+        >
+          {/* Icon */}
+          <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Left"">
+            <img
+              alt=""""
+              className=""absolute block inset-0 max-w-none size-full""
+              src={isDisable ? imgIconLeft1 : imgIconLeft}
+            />
+          </div>
+          {/* Button Text */}
+          <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
+            <p className={`font-['Sarabun:Bold',sans-serif] leading-[1.45] ${isDisable ? 'text-[rgba(0,0,0,0.35)]' : 'text-[#212121]'} text-[14px]`}>
+              {buttonText}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Description (optional) */}
+      {description && (
+        <div className=""content-stretch flex flex-col items-center relative shrink-0 w-full"" data-name=""Textfield"">
+          <div className=""content-stretch flex gap-[4px] items-start min-h-[18px] pt-px relative shrink-0 w-full"" data-name=""Description"">
+            <p className=""flex-[1_0_0] font-['Sarabun:Regular',sans-serif] leading-[1.45] min-w-px not-italic relative text-[#212121] text-[10px]"">
+              {description}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Files Section */}
+      {files.length > 0 && (
+        <div className=""content-start flex flex-wrap gap-[8px_4px] items-start overflow-clip pr-[8px] py-[6px] relative rounded-[4px] shrink-0 w-full"" data-name=""Box"">
+          {files.map(file => (
+            <FileChip
+              key={file.id}
+              name={file.name}
+              iconUrl={file.iconUrl}
+              showRemove={!isDisable}
+              onRemove={() => handleRemoveFile(file.id)}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}"

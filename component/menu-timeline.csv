@@ -1,0 +1,157 @@
+Component Name,Section,Content,Props,Variants,Code
+Menu timeline status,Atom Layout,https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/5122cf1b-c0a1-49fb-b4e6-3e09eb80c9e7/9f2112597cff31ba4cd65c4ad1462780.png,"- className?: string
+- status?: ""WIP"" | ""Disable"" (default: ""Disable"")","- status=""WIP"": Blue circular status indicator with WIP icon
+- status=""Disable"": Gray status icon with pattern","const imgStatusDisable = ""https://www.figma.com/api/mcp/asset/c6dce67c-dc3e-4101-aab6-c7963841fe0a"";
+const imgStatusWip = ""https://www.figma.com/api/mcp/asset/3ef7e7d3-9482-487e-8f2f-bc2e63775e1c"";
+
+type StatusProps = {
+  className?: string;
+  status?: ""WIP"" | ""Disable"";
+};
+
+function Status({ className, status = ""Disable"" }: StatusProps) {
+  const isWip = status === ""WIP"";
+  return (
+    <div className={className || `relative size-[20px] ${isWip ? """" : ""overflow-clip""}`}>
+      <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={isWip ? imgStatusWip : imgStatusDisable} />
+    </div>
+  );
+}
+
+export default Status;"
+Menu timeline header,Atom Layout,https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/5122cf1b-c0a1-49fb-b4e6-3e09eb80c9e7/902873db2f371bb7ce7b5cdbee341081.png,"- className?: string
+- enable?: boolean (default: true)
+- lineBottom?: boolean (default: true)
+- lineTop?: boolean (default: true)
+- selected?: boolean (default: false)
+- text?: string (default: ""{Company}"")","- enable=true, selected=true: Blue background status + orange selected bar + bold text
+- enable=true, selected=false: Blue background status + no bar + bold text
+- enable=false, selected=true: Gray background status + gray selected bar + faded text
+- enable=false, selected=false: Gray background status + no bar + faded text","const imgStatusDisable = ""https://www.figma.com/api/mcp/asset/c6dce67c-dc3e-4101-aab6-c7963841fe0a"";
+const imgStatusWip = ""https://www.figma.com/api/mcp/asset/3ef7e7d3-9482-487e-8f2f-bc2e63775e1c"";
+
+type StatusProps = {
+  className?: string;
+  status?: ""WIP"" | ""Disable"";
+};
+
+function Status({ className, status = ""Disable"" }: StatusProps) {
+  const isWip = status === ""WIP"";
+  return (
+    <div className={className || `relative size-[20px] ${isWip ? """" : ""overflow-clip""}`}>
+      <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={isWip ? imgStatusWip : imgStatusDisable} />
+    </div>
+  );
+}
+
+type MenuTimelineHeaderProps = {
+  className?: string;
+  enable?: boolean;
+  lineBottom?: boolean;
+  lineTop?: boolean;
+  selected?: boolean;
+  text?: string;
+};
+
+export default function MenuTimelineHeader({ className, enable = true, lineBottom = true, lineTop = true, selected = false, text = ""{Company}"" }: MenuTimelineHeaderProps) {
+  const isNotEnable = !enable;
+  return (
+    <div className={className || `content-stretch flex gap-[8px] items-center pr-[4px] py-[4px] relative rounded-[4px] w-[194px] ${!selected ? """" : selected && !enable ? ""bg-[rgba(0,0,0,0.06)]"" : ""bg-[#fef4e9]""}`}>
+      <div className=""absolute bottom-[-8px] content-stretch flex flex-col items-center left-[6px] px-[5px] top-[-8px] w-[12px]"">
+        <div className=""content-stretch flex flex-[1_0_0] items-center min-h-px relative w-full"">
+          {lineTop && <div className=""bg-[rgba(0,0,0,0.1)] flex-[1_0_0] h-full min-w-px"" />}
+        </div>
+        <div className=""content-stretch flex flex-[1_0_0] items-center min-h-px relative w-full"">
+          {lineBottom && <div className=""bg-[rgba(0,0,0,0.1)] flex-[1_0_0] h-full min-w-px"" />}
+        </div>
+      </div>
+      <div className=""relative shrink-0 size-[24px]"" data-name=""Big Status"">
+        <div className={`-translate-x-1/2 -translate-y-1/2 absolute left-1/2 rounded-[10px] size-[20px] top-1/2 ${isNotEnable ? ""bg-[#e5e5e6]"" : ""bg-[#0064c5]""}`}>
+          {enable && <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgStatusWip} />}
+          {isNotEnable && <Status className=""absolute inset-0 overflow-clip"" />}
+        </div>
+      </div>
+      {isNotEnable && (
+        <div className=""flex flex-[1_0_0] flex-col font-['Sarabun:ExtraBold',sans-serif] justify-center leading-[0] min-w-px not-italic relative text-[14px] text-[rgba(0,0,0,0.35)]"">
+          <p className=""leading-[1.45]"">{text}</p>
+        </div>
+      )}
+      {!isNotEnable && selected && (
+        <div className=""flex flex-[1_0_0] flex-col font-['Sarabun:ExtraBold',sans-serif] justify-center leading-[0] min-w-px not-italic relative text-[#212121] text-[14px]"">
+          <p className=""leading-[1.45]"">{text}</p>
+        </div>
+      )}
+      {!isNotEnable && !selected && (
+        <div className=""flex flex-col font-['Sarabun:ExtraBold',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#212121] text-[14px] w-[158px]"">
+          <p className=""leading-[1.45]"">{text}</p>
+        </div>
+      )}
+      {selected && enable && <div className=""bg-[#fcb034] h-[18px] rounded-[2px] shrink-0 w-[4px]"" data-name=""Selected box"" />}
+      {selected && isNotEnable && <div className=""bg-[rgba(0,0,0,0.1)] h-[18px] rounded-[2px] shrink-0 w-[4px]"" data-name=""Selected box"" />}
+    </div>
+  );
+}"
+Menu timeline sub header,Atom Layout,https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/5122cf1b-c0a1-49fb-b4e6-3e09eb80c9e7/58a5d0b4b4dae879f1ae683ed0bf90f9.png,"- className?: string
+- enable?: boolean (default: true)
+- lineBottom?: boolean (default: true)
+- lineTop?: boolean (default: true)
+- selected?: boolean (default: false)
+- text?: string (default: ""{Sub item}"")","- enable=true, selected=true: WIP status + orange selected bar + bold text
+- enable=true, selected=false: WIP status + no bar + bold text
+- enable=false, selected=true: Disable status + gray selected bar + faded text
+- enable=false, selected=false: Disable status + no bar + faded text","const imgStatusDisable = ""https://www.figma.com/api/mcp/asset/c6dce67c-dc3e-4101-aab6-c7963841fe0a"";
+const imgStatusWip = ""https://www.figma.com/api/mcp/asset/3ef7e7d3-9482-487e-8f2f-bc2e63775e1c"";
+
+type StatusProps = {
+  className?: string;
+  status?: ""WIP"" | ""Disable"";
+};
+
+function Status({ className, status = ""Disable"" }: StatusProps) {
+  const isWip = status === ""WIP"";
+  return (
+    <div className={className || `relative size-[20px] ${isWip ? """" : ""overflow-clip""}`}>
+      <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={isWip ? imgStatusWip : imgStatusDisable} />
+    </div>
+  );
+}
+
+type MenuTimelineSubHeaderProps = {
+  className?: string;
+  enable?: boolean;
+  lineBottom?: boolean;
+  lineTop?: boolean;
+  selected?: boolean;
+  text?: string;
+};
+
+export default function MenuTimelineSubHeader({ className, enable = true, lineBottom = true, lineTop = true, selected = false, text = ""{Sub item}"" }: MenuTimelineSubHeaderProps) {
+  const isNotEnable = !enable;
+  return (
+    <div className={className || `content-stretch flex gap-[8px] items-center pr-[4px] py-[4px] relative rounded-[4px] w-[194px] ${!selected ? """" : selected && !enable ? ""bg-[rgba(0,0,0,0.06)]"" : ""bg-[#fef4e9]""}`}>
+      <div className=""absolute bottom-[-8px] content-stretch flex flex-col items-center left-[6px] px-[5px] top-[-8px] w-[12px]"">
+        <div className=""content-stretch flex flex-[1_0_0] items-center min-h-px relative w-full"">
+          {lineTop && <div className=""bg-[rgba(0,0,0,0.1)] flex-[1_0_0] h-full min-w-px"" />}
+        </div>
+        <div className=""content-stretch flex flex-[1_0_0] items-center min-h-px relative w-full"">
+          {lineBottom && <div className=""bg-[rgba(0,0,0,0.1)] flex-[1_0_0] h-full min-w-px"" />}
+        </div>
+      </div>
+      <div className=""relative shrink-0 size-[24px]"" data-name=""Status"">
+        <Status className={`-translate-x-1/2 -translate-y-1/2 absolute left-1/2 size-[14px] top-1/2 ${isNotEnable ? ""overflow-clip"" : ""}`} status={enable ? ""WIP"" : undefined} />
+      </div>
+      {enable && (
+        <div className=""flex flex-[1_0_0] flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] min-w-px not-italic relative text-[0px] text-[#212121]"">
+          <p className=""font-['Sarabun:Bold',sans-serif] leading-[1.45] text-[14px]"">{text}</p>
+        </div>
+      )}
+      {isNotEnable && (
+        <div className=""flex flex-[1_0_0] flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] min-w-px not-italic relative text-[0px] text-[rgba(0,0,0,0.35)]"">
+          <p className=""font-['Sarabun:Bold',sans-serif] leading-[1.45] text-[14px]"">{text}</p>
+        </div>
+      )}
+      {selected && enable && <div className=""bg-[#fcb034] h-[18px] rounded-[2px] shrink-0 w-[4px]"" data-name=""Selected box"" />}
+      {selected && isNotEnable && <div className=""bg-[rgba(0,0,0,0.1)] h-[18px] rounded-[2px] shrink-0 w-[4px]"" data-name=""Selected box"" />}
+    </div>
+  );
+}"

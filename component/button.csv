@@ -1,0 +1,397 @@
+Component Name,Section,Content
+Button,Atom Layout,https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/0b04ee82-cb8f-490b-9b4b-457bb8b2570e/872b2027d66910b017cfe76a13f3b560.png?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1776921705&Signature=4VwMn9//vKZ4C7eb4mNStKF2n/w=
+Button,Props,"- className?: string
+- color?: ""Link"" | ""Primary"" | ""Secondary"" | ""Black"" | ""Red"" | ""Green"" | ""Yellow"" | ""Blue"" | ""Purple"" (default: ""Primary"")
+- iconLeft1?: boolean (default: true)
+- iconRight1?: boolean (default: true)
+- status?: ""Normal"" | ""Hover"" | ""Press"" | ""Disable"" (default: ""Normal"")
+- text?: string (default: ""{Submit}"")"
+Button,Variants,"- color=""Primary"": Orange gradient background (#ffcf36 to #fcb034), black text
+- color=""Secondary"": White to gray gradient, black text, border
+- color=""Black"": Gray gradient (#97989b to #646568), white text
+- color=""Red"": Red gradient (#d9598a to #c60650), white text
+- color=""Blue"": Blue gradient (#57c3db to #00a7cc), white text
+- color=""Purple"": Purple gradient (#827cb6 to #342b88), white text
+- color=""Green"": Green gradient (#d9e77e to #bfd629), black text
+- color=""Yellow"": Yellow gradient (#ffe366 to #ffd000), black text
+- color=""Link"": No background, blue text (#00a7cc), no border
+- status=""Hover"": Lighter/solid background color
+- status=""Press"": Slightly darker/solid background color
+- status=""Disable"": Gray background (rgba(0,0,0,0.1)), gray text (rgba(0,0,0,0.35))"
+Button,Code,"const imgIconLeft = ""https://www.figma.com/api/mcp/asset/5afebf81-5417-4081-bdd0-3ddd016385d3"";
+const imgIconRight = ""https://www.figma.com/api/mcp/asset/7bf4db1d-6b6f-4a1a-b41e-6b18513ed166"";
+const imgIconLeft1 = ""https://www.figma.com/api/mcp/asset/33688f49-68ec-4f80-92e7-09c420cf2164"";
+const imgIconRight1 = ""https://www.figma.com/api/mcp/asset/57ae04b6-e103-444e-8a06-4ecb991417bd"";
+const imgIconLeft2 = ""https://www.figma.com/api/mcp/asset/d9049fcb-d60d-4cec-9cf8-061cae3f9f4b"";
+const imgIconRight2 = ""https://www.figma.com/api/mcp/asset/5d3fa6a7-7caf-469f-97bb-0b6d4945c397"";
+const imgIconLeft3 = ""https://www.figma.com/api/mcp/asset/abab3a80-fcd9-41af-98aa-7b1a1b9cc91c"";
+const imgIconLeft4 = ""https://www.figma.com/api/mcp/asset/b1e4a6bd-378d-49cc-b9c8-24f844434ec5"";
+const imgIconRight3 = ""https://www.figma.com/api/mcp/asset/43ef38de-3553-4828-a307-697c732ad2a7"";
+const imgIconLeft5 = ""https://www.figma.com/api/mcp/asset/a4a4b3f0-78f7-4946-9550-c7d81cee6c2c"";
+const imgIconRight4 = ""https://www.figma.com/api/mcp/asset/b3a9313e-20b3-407e-a6dc-4cb2b64dd1b9"";
+const imgIconLeft6 = ""https://www.figma.com/api/mcp/asset/465a7dc7-5d82-4a17-85b0-cc69d794c9e1"";
+const imgIconRight5 = ""https://www.figma.com/api/mcp/asset/64d1a341-bc7d-4dd7-b0d8-1566f79b37e7"";
+const imgIconLeft7 = ""https://www.figma.com/api/mcp/asset/92472653-7e5a-41f8-9aaa-25f25a4b8c3b"";
+const imgIconRight6 = ""https://www.figma.com/api/mcp/asset/2ae7e35d-0578-4b9c-a31e-5efbb3b2cc16"";
+const imgIconLeft8 = ""https://www.figma.com/api/mcp/asset/4c38ff12-9c00-415b-ace0-908abea7b87d"";
+const imgIconRight7 = ""https://www.figma.com/api/mcp/asset/550ef48d-7dbe-498b-9605-d066ca8e1003"";
+const imgIconLeft9 = ""https://www.figma.com/api/mcp/asset/d86762c5-b93f-4636-8cc3-fb68db2c0c07"";
+const imgIconRight8 = ""https://www.figma.com/api/mcp/asset/24046e9d-dff9-473c-b75a-3eb1c291276b"";
+const imgIconLeft10 = ""https://www.figma.com/api/mcp/asset/512b9469-78c2-49ad-b4d0-1d1c10fec1c6"";
+const imgIconRight9 = ""https://www.figma.com/api/mcp/asset/c815e177-61dd-4d72-98a5-e964f05ed610"";
+const imgIconLeft11 = ""https://www.figma.com/api/mcp/asset/5071e862-167d-4f9d-9890-fa42ee3171b7"";
+const imgIconRight10 = ""https://www.figma.com/api/mcp/asset/5ec4cec7-50bb-4577-99ee-000a95847aa9"";
+
+type ButtonProps = {
+  className?: string;
+  color?: ""Link"" | ""Primary"" | ""Secondary"" | ""Black"" | ""Red"" | ""Green"" | ""Yellow"" | ""Blue"" | ""Purple"";
+  iconLeft1?: boolean;
+  iconRight1?: boolean;
+  status?: ""Normal"" | ""Hover"" | ""Press"" | ""Disable"";
+  text?: string;
+};
+
+export default function Button({ className, color = ""Primary"", iconLeft1 = true, iconRight1 = true, status = ""Normal"", text = ""{Submit}"" }: ButtonProps) {
+  const isBlackAndDisable = color === ""Black"" && status === ""Disable"";
+  const isBlackAndHover = color === ""Black"" && status === ""Hover"";
+  const isBlackAndNormal = color === ""Black"" && status === ""Normal"";
+  const isBlackAndPress = color === ""Black"" && status === ""Press"";
+  const isBlueAndDisable = color === ""Blue"" && status === ""Disable"";
+  const isBlueAndHover = color === ""Blue"" && status === ""Hover"";
+  const isBlueAndNormal = color === ""Blue"" && status === ""Normal"";
+  const isBlueAndPress = color === ""Blue"" && status === ""Press"";
+  const isDisableAndIsPrimaryOrBlack = status === ""Disable"" && [""Primary"", ""Black""].includes(color);
+  const isDisableAndIsRedOrBlueOrPurpleOrGreenOrYellow = status === ""Disable"" && [""Red"", ""Blue"", ""Purple"", ""Green"", ""Yellow""].includes(color);
+  const isDisableAndIsSecondaryOrLink = status === ""Disable"" && [""Secondary"", ""Link""].includes(color);
+  const isGreenAndDisable = color === ""Green"" && status === ""Disable"";
+  const isGreenAndHover = color === ""Green"" && status === ""Hover"";
+  const isGreenAndNormal = color === ""Green"" && status === ""Normal"";
+  const isGreenAndPress = color === ""Green"" && status === ""Press"";
+  const isLinkAndDisable = color === ""Link"" && status === ""Disable"";
+  const isLinkAndIsHoverOrPress = color === ""Link"" && [""Hover"", ""Press""].includes(status);
+  const isLinkAndNormal = color === ""Link"" && status === ""Normal"";
+  const isLinkAndPress = color === ""Link"" && status === ""Press"";
+  const isPrimaryAndHover = color === ""Primary"" && status === ""Hover"";
+  const isPrimaryAndNormal = color === ""Primary"" && status === ""Normal"";
+  const isPrimaryAndPress = color === ""Primary"" && status === ""Press"";
+  const isPurpleAndDisable = color === ""Purple"" && status === ""Disable"";
+  const isPurpleAndHover = color === ""Purple"" && status === ""Hover"";
+  const isPurpleAndNormal = color === ""Purple"" && status === ""Normal"";
+  const isPurpleAndPress = color === ""Purple"" && status === ""Press"";
+  const isRedAndHover = color === ""Red"" && status === ""Hover"";
+  const isRedAndIsNormalOrPress = color === ""Red"" && [""Normal"", ""Press""].includes(status);
+  const isRedAndNormal = color === ""Red"" && status === ""Normal"";
+  const isRedAndPress = color === ""Red"" && status === ""Press"";
+  const isSecondaryAndDisable = color === ""Secondary"" && status === ""Disable"";
+  const isSecondaryAndHover = color === ""Secondary"" && status === ""Hover"";
+  const isSecondaryAndIsNormalOrPress = color === ""Secondary"" && [""Normal"", ""Press""].includes(status);
+  const isSecondaryAndNormal = color === ""Secondary"" && status === ""Normal"";
+  const isSecondaryAndPress = color === ""Secondary"" && status === ""Press"";
+  const isYellowAndDisable = color === ""Yellow"" && status === ""Disable"";
+  const isYellowAndHover = color === ""Yellow"" && status === ""Hover"";
+  const isYellowAndNormal = color === ""Yellow"" && status === ""Normal"";
+  const isYellowAndPress = color === ""Yellow"" && status === ""Press"";
+
+  return (
+    <div
+      className={className || `content-stretch flex items-center overflow-clip px-[8px] py-[6px] relative rounded-[4px] ${
+        color === ""Link""
+          ? """"
+          : isYellowAndPress
+          ? ""bg-[var(--color-primary-lightest)]""
+          : isGreenAndPress
+          ? ""bg-[var(--color-success-light)]""
+          : isPurpleAndPress
+          ? ""bg-[var(--set-tretiary-purplish-blue-60)]""
+          : isBlueAndPress
+          ? ""bg-[var(--color-link-hover)]""
+          : isRedAndPress
+          ? ""bg-[var(--set-tretiary-purplish-red-60)]""
+          : isGreenAndHover
+          ? ""bg-[var(--color-success-dark)]""
+          : isPurpleAndHover
+          ? ""bg-[var(--set-tretiary-purplish-blue-100)]""
+          : isBlueAndHover
+          ? ""bg-[var(--color-link)]""
+          : isRedAndHover
+          ? ""bg-[var(--color-error)]""
+          : color === ""Black"" && [""Hover"", ""Press""].includes(status)
+          ? ""bg-[var(--set-tretiary-gray-60)]""
+          : isYellowAndHover
+          ? ""bg-[var(--color-primary-hover)]""
+          : isPrimaryAndPress
+          ? ""bg-[var(--color-primary-hover)]""
+          : isPrimaryAndHover
+          ? ""bg-[var(--color-primary-dark)]""
+          : isYellowAndNormal
+          ? ""bg-gradient-to-b from-[var(--color-gradient-yellow-start)] to-[var(--color-gradient-yellow-end)] to-[88%]""
+          : isGreenAndNormal
+          ? ""bg-gradient-to-b from-[var(--color-gradient-green-start)] to-[var(--color-gradient-green-end)] to-[88%]""
+          : isPurpleAndNormal
+          ? ""bg-gradient-to-b from-[var(--color-gradient-purple-start)] to-[var(--color-gradient-purple-end)] to-[88%]""
+          : isBlueAndNormal
+          ? ""bg-gradient-to-b from-[var(--color-gradient-blue-start)] to-[var(--color-gradient-blue-end)] to-[88%]""
+          : isRedAndNormal
+          ? ""bg-gradient-to-b from-[var(--color-gradient-red-start)] to-[var(--color-gradient-red-end)] to-[88%]""
+          : isBlackAndNormal
+          ? ""bg-gradient-to-b from-[var(--color-gradient-black-start)] to-[var(--color-gradient-black-end)] to-[88%]""
+          : isSecondaryAndDisable
+          ? ""bg-[var(--color-bg-disabled)] border border-[var(--color-bg-disabled)] border-solid""
+          : color === ""Secondary"" && [""Hover"", ""Press""].includes(status)
+          ? ""bg-gradient-to-b border border-[var(--color-bg-segment)] border-solid from-[var(--color-bg-gray-light)] to-[var(--color-bg-gray)]""
+          : isSecondaryAndNormal
+          ? ""bg-gradient-to-b border border-[var(--color-bg-segment)] border-solid from-[var(--color-gradient-secondary-start)] to-[var(--color-gradient-secondary-end)] to-[88%]""
+          : status === ""Disable"" && [""Primary"", ""Black"", ""Red"", ""Blue"", ""Purple"", ""Green"", ""Yellow""].includes(color)
+          ? ""bg-[var(--color-bg-disabled)]""
+          : ""bg-gradient-to-b from-[var(--color-gradient-primary-start)] to-[var(--color-gradient-primary-end)] to-[88%]""
+      }`}
+    >
+      {(isBlueAndNormal || isPurpleAndNormal || isRedAndHover || isBlueAndHover || isPurpleAndHover || isBlueAndPress || isPurpleAndPress) && iconLeft1 && (
+        <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Left"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconLeft7} />
+        </div>
+      )}
+      {(isBlueAndNormal || isPurpleAndNormal || isRedAndHover || isBlueAndHover || isPurpleAndHover || isBlueAndPress || isPurpleAndPress) && (
+        <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[14px] text-center text-white whitespace-nowrap"">
+            <p className=""leading-[1.45]"">{text}</p>
+          </div>
+        </div>
+      )}
+      {(isBlueAndNormal || isPurpleAndNormal || isRedAndHover || isBlueAndHover || isPurpleAndHover || isBlueAndPress || isPurpleAndPress) && iconRight1 && (
+        <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Right"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconRight6} />
+        </div>
+      )}
+      {(isGreenAndNormal || isYellowAndNormal || isGreenAndHover || isYellowAndHover || isGreenAndPress || isYellowAndPress) && iconLeft1 && (
+        <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Left"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconLeft8} />
+        </div>
+      )}
+      {(isGreenAndNormal || isYellowAndNormal || isGreenAndHover || isYellowAndHover || isGreenAndPress || isYellowAndPress) && (
+        <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#212121] text-[14px] text-center whitespace-nowrap"">
+            <p className=""leading-[1.45]"">{text}</p>
+          </div>
+        </div>
+      )}
+      {(isGreenAndNormal || isYellowAndNormal || isGreenAndHover || isYellowAndHover || isGreenAndPress || isYellowAndPress) && iconRight1 && (
+        <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Right"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconRight7} />
+        </div>
+      )}
+      {isDisableAndIsRedOrBlueOrPurpleOrGreenOrYellow && iconLeft1 && (
+        <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Left"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconLeft9} />
+        </div>
+      )}
+      {isDisableAndIsRedOrBlueOrPurpleOrGreenOrYellow && (
+        <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[14px] text-[rgba(0,0,0,0.35)] text-center whitespace-nowrap"">
+            <p className=""leading-[1.45]"">{text}</p>
+          </div>
+        </div>
+      )}
+      {isDisableAndIsRedOrBlueOrPurpleOrGreenOrYellow && iconRight1 && (
+        <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Right"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconRight8} />
+        </div>
+      )}
+      {(isPrimaryAndHover || isPrimaryAndPress || isSecondaryAndHover) && iconLeft1 && (
+        <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Left"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconLeft1} />
+        </div>
+      )}
+      {(isPrimaryAndHover || isPrimaryAndPress || isSecondaryAndHover) && (
+        <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#212121] text-[14px] text-center whitespace-nowrap"">
+            <p className=""leading-[1.45]"">{text}</p>
+          </div>
+        </div>
+      )}
+      {(isPrimaryAndHover || isPrimaryAndPress || isSecondaryAndHover) && iconRight1 && (
+        <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Right"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconRight1} />
+        </div>
+      )}
+      {(color === ""Black"" && [""Normal"", ""Hover"", ""Press""].includes(status)) && iconLeft1 && (
+        <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Left"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconLeft5} />
+        </div>
+      )}
+      {(color === ""Black"" && [""Normal"", ""Hover"", ""Press""].includes(status)) && (
+        <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[14px] text-center text-white whitespace-nowrap"">
+            <p className=""leading-[1.45]"">{text}</p>
+          </div>
+        </div>
+      )}
+      {(color === ""Black"" && [""Normal"", ""Hover"", ""Press""].includes(status)) && iconRight1 && (
+        <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Right"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconRight4} />
+        </div>
+      )}
+      {isDisableAndIsPrimaryOrBlack && iconLeft1 && (
+        <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Left"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconLeft2} />
+        </div>
+      )}
+      {isDisableAndIsPrimaryOrBlack && (
+        <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[14px] text-[rgba(0,0,0,0.35)] text-center whitespace-nowrap"">
+            <p className=""leading-[1.45]"">{text}</p>
+          </div>
+        </div>
+      )}
+      {isDisableAndIsPrimaryOrBlack && iconRight1 && (
+        <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Right"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconRight2} />
+        </div>
+      )}
+      {isSecondaryAndIsNormalOrPress && iconLeft1 && (
+        <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Left"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconLeft3} />
+        </div>
+      )}
+      {isSecondaryAndIsNormalOrPress && (
+        <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#212121] text-[14px] text-center whitespace-nowrap"">
+            <p className=""leading-[1.45]"">{text}</p>
+          </div>
+        </div>
+      )}
+      {isSecondaryAndIsNormalOrPress && iconRight1 && (
+        <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Right"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconRight} />
+        </div>
+      )}
+      {isDisableAndIsSecondaryOrLink && iconLeft1 && (
+        <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Left"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconLeft4} />
+        </div>
+      )}
+      {isDisableAndIsSecondaryOrLink && (
+        <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[14px] text-[rgba(0,0,0,0.35)] text-center whitespace-nowrap"">
+            <p className=""leading-[1.45]"">{text}</p>
+          </div>
+        </div>
+      )}
+      {isDisableAndIsSecondaryOrLink && iconRight1 && (
+        <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Right"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconRight3} />
+        </div>
+      )}
+      {isRedAndIsNormalOrPress && iconLeft1 && (
+        <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Left"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconLeft6} />
+        </div>
+      )}
+      {isRedAndIsNormalOrPress && (
+        <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[14px] text-center text-white whitespace-nowrap"">
+            <p className=""leading-[1.45]"">{text}</p>
+          </div>
+        </div>
+      )}
+      {isRedAndIsNormalOrPress && iconRight1 && (
+        <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Right"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconRight5} />
+        </div>
+      )}
+      {isLinkAndIsHoverOrPress && iconLeft1 && (
+        <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Left"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconLeft11} />
+        </div>
+      )}
+      {isLinkAndIsHoverOrPress && (
+        <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#57c3db] text-[14px] text-center whitespace-nowrap"">
+            <p className=""leading-[1.45]"">{text}</p>
+          </div>
+        </div>
+      )}
+      {isLinkAndIsHoverOrPress && iconRight1 && (
+        <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Right"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconRight10} />
+        </div>
+      )}
+      {isPrimaryAndNormal && iconLeft1 && (
+        <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Left"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconLeft} />
+        </div>
+      )}
+      {isPrimaryAndNormal && (
+        <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#212121] text-[14px] text-center whitespace-nowrap"">
+            <p className=""text-[14px]"">
+              <span className=""leading-[1.45]"">{text}</span>
+            </p>
+          </div>
+        </div>
+      )}
+      {isPrimaryAndNormal && iconRight1 && (
+        <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Right"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconRight} />
+        </div>
+      )}
+      {isLinkAndNormal && iconLeft1 && (
+        <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Left"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconLeft10} />
+        </div>
+      )}
+      {isLinkAndNormal && (
+        <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#00a7cc] text-[14px] text-center whitespace-nowrap"">
+            <p className=""leading-[1.45]"">{text}</p>
+          </div>
+        </div>
+      )}
+      {isLinkAndNormal && iconRight1 && (
+        <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Right"">
+          <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconRight9} />
+        </div>
+      )}
+    </div>
+  );
+}"
+Button,Usage,"// Basic button (default Primary color, Normal status)
+<Button text=""Submit"" />
+
+// Different color variants
+<Button text=""Cancel"" color=""Secondary"" />
+<Button text=""Delete"" color=""Black"" />
+<Button text=""Reject"" color=""Red"" />
+<Button text=""Approve"" color=""Green"" />
+<Button text=""Save"" color=""Yellow"" />
+<Button text=""Download"" color=""Blue"" />
+<Button text=""Settings"" color=""Purple"" />
+<Button text=""Learn More"" color=""Link"" />
+
+// Different states (with Primary color)
+<Button text=""Submit"" color=""Primary"" status=""Normal"" />
+<Button text=""Submit"" color=""Primary"" status=""Hover"" />
+<Button text=""Submit"" color=""Primary"" status=""Press"" />
+<Button text=""Submit"" color=""Primary"" status=""Disable"" />
+
+// Disable state with different colors
+<Button text=""Save"" color=""Yellow"" status=""Disable"" />
+<Button text=""Approve"" color=""Green"" status=""Disable"" />
+<Button text=""Reject"" color=""Red"" status=""Disable"" />
+<Button text=""Download"" color=""Blue"" status=""Disable"" />
+<Button text=""Settings"" color=""Purple"" status=""Disable"" />
+<Button text=""Learn More"" color=""Link"" status=""Disable"" />
+
+// Icon variations (with icons on left, right, both, or none)
+<Button text=""Submit"" iconLeft1={true} iconRight1={false} />
+<Button text=""Submit"" iconLeft1={false} iconRight1={true} />
+<Button text=""Submit"" iconLeft1={true} iconRight1={true} />
+<Button text=""Submit"" iconLeft1={false} iconRight1={false} />
+
+// Common use cases
+<Button text=""Add"" />
+<Button text=""Save"" />
+<Button text=""Delete"" color=""Black"" />
+<Button text=""Cancel"" color=""Secondary"" />
+<Button text=""Back"" color=""Link"" />
+<Button text=""Next"" color=""Link"" />
