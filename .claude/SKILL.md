@@ -209,9 +209,16 @@ Checkbox component for multi-selection options.
 - `status?: "Disable" | "Enable" | "Error"` (default: "Enable")
 - `text?: string` (default: "{ส่ง approve}")
 
+### Icons
+| State | SVG File | Description |
+|-------|-----------|-------------|
+| Checked | `Approve.svg` | Checkmark icon (from `/assets/icon-set/Approve.svg`) |
+| Undesired | `Dash.svg` | Minus/dash icon (from `/assets/icon-set/Dash.svg`) |
+| Unchecked | None | Empty box, no icon |
+
 ### Variants
-- **Checked**: Shows checkmark icon
-- **Undesired**: Shows minus/dash icon
+- **Checked**: Shows checkmark icon (`Approve.svg`)
+- **Undesired**: Shows minus/dash icon (`Dash.svg`)
 - **Unchecked**: Empty box
 
 ### States
@@ -462,6 +469,13 @@ Multi-line text input component with character counter.
 ### Purpose
 Dropdown component for selecting from a list of options.
 
+### Icons
+| Purpose | SVG File | Description |
+|---------|-----------|-------------|
+| Dropdown chevron | `Maximize arrow.svg` | Down arrow icon (from `/assets/icon-set/Maximize arrow.svg`) |
+| Date dropdown | `Calendar.svg` | Calendar icon for date selection (from `/assets/icon-set/Calendar.svg`) |
+| Selected checkmark | `Approve.svg` | Checkmark icon for selected items (from `/assets/icon-set/Approve.svg`) |
+
 ### Props (Dropdown Normal)
 - `className?: string`
 - `value?: boolean` (default: false)
@@ -480,18 +494,20 @@ Dropdown component for selecting from a list of options.
 - `text?: string` (default: "{สุนัย ใจงาม}")
 
 ### Variants
-- **Normal**: Single line with placeholder text and dropdown icon (▼)
-- **Normal with Icon**: Icon + text + dropdown icon (▼)
-- **Single Line**: Text only, Text with checkmark, Icon + Text, Icon + Text + Checkmark
-- **Double Line**: Text + Description (2 lines), with optional icon and checkmark
+- **Normal**: Single line with placeholder text and dropdown chevron (`Maximize arrow.svg`)
+- **Normal with Icon**: Icon + text + dropdown chevron (`Maximize arrow.svg`)
+- **Date Dropdown**: Text + calendar icon (`Calendar.svg`)
+- **Single Line**: Text only, Text with checkmark (`Approve.svg`), Icon + Text, Icon + Text + Checkmark
+- **Double Line**: Text + Description (2 lines), with optional icon and checkmark (`Approve.svg`)
 - **Loading**: Spinner with "กำลังโหลดข้อมูล..." text
 
 ### States
 - **value=false**: Placeholder state
 - **value=true**: Selected state
-- **selected=true**: Shows checkmark
-- **selected=false**: No checkmark
+- **selected=true**: Shows checkmark icon (`Approve.svg`)
+- **selected=false**: No checkmark icon
 - **loading**: Shows loading spinner
+- **dateDropdown=true**: Shows calendar icon (`Calendar.svg`) instead of chevron
 
 ### Usage Examples
 
@@ -521,6 +537,9 @@ Dropdown component for selecting from a list of options.
 - **DO**: Use Double Line for options with descriptions
 - **DO**: Show loading state during data fetch
 - **DON'T**: Mix icon states incorrectly
+
+### Known Issues & Fixes
+- **Dropdown Icon Rotation**: All dropdown icons (including date dropdown) were rotating 180° when active due to CSS rule `.dropdown-box.active .dropdown-icon { transform: rotate(180deg); }` in test-ui.html. Fix: Removed the rotation CSS rule entirely - dropdown icons no longer rotate when clicked/active.
 
 ---
 
@@ -561,14 +580,14 @@ Dropdown component for selecting from a list of options.
 - `iconRight?: React.ReactNode`
 
 ### Variants
-- **expanded=false**: แสดงเฉพาะ trigger button (มี placeholder icons)
+- **expanded=false**: แสดงเฉพาะ trigger button (มี placeholder icons; default chevron: `Maximize arrow.svg`)
 - **expanded=true**: แสดง trigger + list container with items
 
 ### States
 - **expanded=false**: List container ซ่อน
 - **expanded=true**: List container แสดง with items
 - **iconLeft**: Icon ด้านซ้ายของ trigger (หรือ placeholder)
-- **iconRight**: Icon ด้านขวาของ trigger/chevron (หรือ placeholder)
+- **iconRight**: Icon ด้านขวาของ trigger/chevron (default: `Maximize arrow.svg`, หรือ custom icon)
 
 ### Usage Examples
 
@@ -608,15 +627,15 @@ Dropdown component for selecting from a list of options.
 - `selected?: number`
 
 ### Variants
-- **expanded=false**: แสดงเฉพาะ trigger button (มี icon placeholders)
-- **expanded=true**: แสดง trigger + list container with items (มี checkmark placeholder)
+- **expanded=false**: แสดงเฉพาะ trigger button (มี icon placeholders; default chevron: `Maximize arrow.svg`)
+- **expanded=true**: แสดง trigger + list container with items (มี checkmark placeholder: `Approve.svg`)
 
 ### States
 - **expanded=false**: List container ซ่อน
 - **expanded=true**: List container แสดง with items
 - **iconLeft**: Icon ด้านซ้ายของ trigger (หรือ placeholder)
-- **iconRight**: Icon ด้านขวาของ trigger/chevron (หรือ placeholder)
-- **iconCheck**: Checkmark icon สำหรับ selected item (หรือ placeholder)
+- **iconRight**: Icon ด้านขวาของ trigger/chevron (default: `Maximize arrow.svg`, หรือ custom icon)
+- **iconCheck**: Checkmark icon สำหรับ selected item (default: `Approve.svg`, หรือ custom icon)
 - **selected**: Index ของ item ที่ถูกเลือก
 
 ### Usage Examples

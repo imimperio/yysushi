@@ -42,6 +42,7 @@ export default function Textfield({
   const isNoticeDisable = status === 'Notice Disable';
   const isViewOnly = status === 'View only';
   const isDisable = status === 'Disable';
+  const isNoticeAndValue = status === 'Notice' && value;
   const isNoticeAndNotValue = status === 'Notice' && !value;
   const isNoticeDisableAndValue = status === 'Notice Disable' && value;
   const isNoticeDisableAndNotValue = status === 'Notice Disable' && !value;

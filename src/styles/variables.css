@@ -71,50 +71,6 @@
 --color-gradient-secondary-end: #efefef;
 
 /* ============================================
-   GRADIENT COLOR
-   ============================================ */
-
-/*
-Vertical gradients (top to bottom) with 88% stop position
-*/
-
-/* Primary (Yellow) */
---gradient-primary-start: #ffcf36;
---gradient-primary-end: #fcb034;
-
-/* Secondary (White to Gray) */
---gradient-secondary-start: #ffffff;
---gradient-secondary-end: #efefef;
-
-/* Green */
---gradient-green-start: #d9e77e;
---gradient-green-end: #bfd629;
-
-/* Yellow */
---gradient-yellow-start: #ffe366;
---gradient-yellow-end: #ffd000;
-
-/* Orange */
---gradient-orange-start: #fab86b;
---gradient-orange-end: #f68809;
-
-/* Sky Blue */
---gradient-sky-blue-start: #57c3db;
---gradient-sky-blue-end: #00a7cc;
-
-/* Purplish Blue */
---gradient-purplish-blue-start: #827cb6;
---gradient-purplish-blue-end: #342b88;
-
-/* Purplish Red */
---gradient-purplish-red-start: #d9598b;
---gradient-purplish-red-end: #c60651;
-
-/* Gray */
---gradient-gray-start: #97989b;
---gradient-gray-end: #646568;
-
-/* ============================================
    TYPOGRAPHY
    ============================================ */
 
@@ -162,10 +118,7 @@ Vertical gradients (top to bottom) with 88% stop position
    EFFECTS
    ============================================ */
 
-/* Tag Colors */
---color-bg-tag-selected: #fef4e9;
-
-/* Border Radius */
+/* Opacity (for reference in rgba values) */
 --radius-sm: 2px;
 --radius-md: 4px;
 --radius-lg: 10px;
@@ -240,7 +193,7 @@ Vertical gradients (top to bottom) with 88% stop position
 --set-accessible-orange: #E55F14;
 
 /* ============================================
-   TRETIMARY COLOR
+   TERTIARY COLOR
    ============================================ */
 
 /*
@@ -316,11 +269,11 @@ Vertical gradients (top to bottom) with 88% stop position
 | Black 35%      | #000000   |
 */
 
---set-transparent-yellow-30: #FFD200;
---set-transparent-orange-40: #FCB034;
---set-transparent-white-80: #FFFFFF;
---set-transparent-white-96: #FFFFFF;
---set-transparent-black-6: #000000;
---set-transparent-black-10: #000000;
---set-transparent-black-35: #000000;
+--set-transparent-yellow-30: rgba(255, 210, 0, 0.3);
+--set-transparent-orange-40: rgba(252, 176, 52, 0.4);
+--set-transparent-white-80: rgba(255, 255, 255, 0.8);
+--set-transparent-white-96: rgba(255, 255, 255, 0.96);
+--set-transparent-black-6: rgba(0, 0, 0, 0.06);
+--set-transparent-black-10: rgba(0, 0, 0, 0.1);
+--set-transparent-black-35: rgba(0, 0, 0, 0.35);
 }

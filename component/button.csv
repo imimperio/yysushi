@@ -146,14 +146,14 @@ export default function Button({ className, color = ""Primary"", iconLeft1 = tru
           : ""bg-gradient-to-b from-[var(--color-gradient-primary-start)] to-[var(--color-gradient-primary-end)] to-[88%]""
       }`}
     >
-      {(isBlueAndNormal || isPurpleAndNormal || isRedAndHover || isBlueAndHover || isPurpleAndHover || isBlueAndPress || isPurpleAndPress) && iconLeft1 && (
+      {(isBlueAndNormal || isPurpleAndNormal || isRedAndHover || isBlueAndHover || isPurpleAndHover || isBlueAndPress || isPurpleAndPress) && (
         <div className=""relative shrink-0 size-[16px]"" data-name=""Icon Left"">
           <img alt="""" className=""absolute block inset-0 max-w-none size-full"" src={imgIconLeft7} />
         </div>
       )}
       {(isBlueAndNormal || isPurpleAndNormal || isRedAndHover || isBlueAndHover || isPurpleAndHover || isBlueAndPress || isPurpleAndPress) && (
         <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
-          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[14px] text-center text-white whitespace-nowrap"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[var(--color-bg-white)] text-[14px] text-center whitespace-nowrap"">
             <p className=""leading-[1.45]"">{text}</p>
           </div>
         </div>
@@ -170,7 +170,7 @@ export default function Button({ className, color = ""Primary"", iconLeft1 = tru
       )}
       {(isGreenAndNormal || isYellowAndNormal || isGreenAndHover || isYellowAndHover || isGreenAndPress || isYellowAndPress) && (
         <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
-          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#212121] text-[14px] text-center whitespace-nowrap"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[var(--color-text-primary)] text-[14px] text-center whitespace-nowrap"">
             <p className=""leading-[1.45]"">{text}</p>
           </div>
         </div>
@@ -187,7 +187,7 @@ export default function Button({ className, color = ""Primary"", iconLeft1 = tru
       )}
       {isDisableAndIsRedOrBlueOrPurpleOrGreenOrYellow && (
         <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
-          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[14px] text-[rgba(0,0,0,0.35)] text-center whitespace-nowrap"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[var(--color-text-disabled)] text-[14px] text-center whitespace-nowrap"">
             <p className=""leading-[1.45]"">{text}</p>
           </div>
         </div>
@@ -204,7 +204,7 @@ export default function Button({ className, color = ""Primary"", iconLeft1 = tru
       )}
       {(isPrimaryAndHover || isPrimaryAndPress || isSecondaryAndHover) && (
         <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
-          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#212121] text-[14px] text-center whitespace-nowrap"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[var(--color-text-primary)] text-[14px] text-center whitespace-nowrap"">
             <p className=""leading-[1.45]"">{text}</p>
           </div>
         </div>
@@ -221,7 +221,7 @@ export default function Button({ className, color = ""Primary"", iconLeft1 = tru
       )}
       {(color === ""Black"" && [""Normal"", ""Hover"", ""Press""].includes(status)) && (
         <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
-          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[14px] text-center text-white whitespace-nowrap"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[14px] text-center text-[var(--color-bg-white)] whitespace-nowrap"">
             <p className=""leading-[1.45]"">{text}</p>
           </div>
         </div>
@@ -238,7 +238,7 @@ export default function Button({ className, color = ""Primary"", iconLeft1 = tru
       )}
       {isDisableAndIsPrimaryOrBlack && (
         <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
-          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[14px] text-[rgba(0,0,0,0.35)] text-center whitespace-nowrap"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[var(--color-text-disabled)] text-[14px] text-center whitespace-nowrap"">
             <p className=""leading-[1.45]"">{text}</p>
           </div>
         </div>
@@ -255,7 +255,7 @@ export default function Button({ className, color = ""Primary"", iconLeft1 = tru
       )}
       {isSecondaryAndIsNormalOrPress && (
         <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
-          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#212121] text-[14px] text-center whitespace-nowrap"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[var(--color-text-primary)] text-[14px] text-center whitespace-nowrap"">
             <p className=""leading-[1.45]"">{text}</p>
           </div>
         </div>
@@ -272,7 +272,7 @@ export default function Button({ className, color = ""Primary"", iconLeft1 = tru
       )}
       {isDisableAndIsSecondaryOrLink && (
         <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
-          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[14px] text-[rgba(0,0,0,0.35)] text-center whitespace-nowrap"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[var(--color-text-disabled)] text-[14px] text-center whitespace-nowrap"">
             <p className=""leading-[1.45]"">{text}</p>
           </div>
         </div>
@@ -289,7 +289,7 @@ export default function Button({ className, color = ""Primary"", iconLeft1 = tru
       )}
       {isRedAndIsNormalOrPress && (
         <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
-          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[14px] text-center text-white whitespace-nowrap"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[14px] text-center text-[var(--color-bg-white)] whitespace-nowrap"">
             <p className=""leading-[1.45]"">{text}</p>
           </div>
         </div>
@@ -306,7 +306,7 @@ export default function Button({ className, color = ""Primary"", iconLeft1 = tru
       )}
       {isLinkAndIsHoverOrPress && (
         <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
-          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#57c3db] text-[14px] text-center whitespace-nowrap"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[var(--color-link-hover)] text-[14px] text-center whitespace-nowrap"">
             <p className=""leading-[1.45]"">{text}</p>
           </div>
         </div>
@@ -323,7 +323,7 @@ export default function Button({ className, color = ""Primary"", iconLeft1 = tru
       )}
       {isPrimaryAndNormal && (
         <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
-          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#212121] text-[14px] text-center whitespace-nowrap"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[var(--color-text-primary)] text-[14px] text-center whitespace-nowrap"">
             <p className=""text-[14px]"">
               <span className=""leading-[1.45]"">{text}</span>
             </p>
@@ -342,7 +342,7 @@ export default function Button({ className, color = ""Primary"", iconLeft1 = tru
       )}
       {isLinkAndNormal && (
         <div className=""content-stretch flex items-center px-[8px] relative shrink-0"" data-name=""Text Padding"">
-          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#00a7cc] text-[14px] text-center whitespace-nowrap"">
+          <div className=""flex flex-col font-['Sarabun:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[var(--color-link)] text-[14px] text-center whitespace-nowrap"">
             <p className=""leading-[1.45]"">{text}</p>
           </div>
         </div>
@@ -395,3 +395,4 @@ Button,Usage,"// Basic button (default Primary color, Normal status)
 <Button text=""Cancel"" color=""Secondary"" />
 <Button text=""Back"" color=""Link"" />
 <Button text=""Next"" color=""Link"" />
+"

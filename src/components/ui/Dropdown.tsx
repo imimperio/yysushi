@@ -1,6 +1,10 @@
 // @ts-expect-error - TypeScript module resolution issue, but 'react' is used in other components
 import React from 'react';
 
+// Import SVG icons as React components using Vite
+import MaximizeArrowIcon from '../../../assets/icon-set/Maximize arrow.svg?react';
+import CalendarIcon from '../../../assets/icon-set/Calendar.svg?react';
+
 // Types for sub-components
 export interface DropdownNormalProps {
   className?: string;
@@ -60,6 +64,7 @@ export interface DropdownProps {
   text?: string;
   options?: string[];
   value?: string;
+  dateDropdown?: boolean;
 }
 
 // Sub-components
@@ -105,7 +110,7 @@ export const DropdownNormal: React.FC<DropdownNormalProps> = ({ className, value
             </p>
           </div>
           <div className="h-full relative shrink-0 w-[16px]" data-name="icon right 1">
-            [dropdown-icon-right]
+            <MaximizeArrowIcon className="w-4 h-4" />
           </div>
         </div>
         <div
@@ -122,7 +127,7 @@ export const DropdownNormal: React.FC<DropdownNormalProps> = ({ className, value
             }}
             data-name="Text"
           >
-            {เลือกเฉพาะสายตรงเท่านั้น}
+            เลือกเฉพาะสายตรงเท่านั้น
           </p>
         </div>
       </div>
@@ -150,14 +155,14 @@ export const DropdownSingleLine: React.FC<DropdownSingleLineProps> = ({
       {!icon && (
         <p
           className="flex-[1_0_0] leading-[1.45] min-w-px not-italic overflow-hidden relative"
-          style={{ fontWeight: 'var(--font-weight-regular)' }}
           style={{
             color: 'var(--color-text-primary)',
             fontSize: 'var(--font-size-body)',
             fontFamily: 'var(--font-family-base)',
+            fontWeight: 'var(--font-weight-regular)',
           }}
         >
-          สุนัย ใจงาม
+          {text}
         </p>
       )}
 
@@ -178,14 +183,14 @@ export const DropdownSingleLine: React.FC<DropdownSingleLineProps> = ({
           </div>
           <p
             className="flex-[1_0_0] leading-[1.45] min-w-px not-italic overflow-hidden relative text-[14px] text-ellipsis whitespace-nowrap"
-            style={{ fontWeight: 'var(--font-weight-regular)' }}
             style={{
               color: 'var(--color-text-primary)',
               fontSize: 'var(--font-size-body)',
               fontFamily: 'var(--font-family-base)',
+              fontWeight: 'var(--font-weight-regular)',
             }}
           >
-            สุนัย ใจงาม
+            {text}
           </p>
         </>
       )}
@@ -321,11 +326,11 @@ export const DropdownLoading: React.FC<DropdownLoadingProps> = ({ className }) =
       </div>
       <p
         className="flex-[1_0_0] leading-[1.45] min-w-px not-italic overflow-hidden relative"
-        style={{ fontWeight: 'var(--font-weight-regular)' }}
         style={{
           color: 'var(--color-text-placeholder)',
           fontSize: 'var(--font-size-body)',
           fontFamily: 'var(--font-family-base)',
+          fontWeight: 'var(--font-weight-regular)',
         }}
       >
         กำลังโหลดข้อมูล...
@@ -386,7 +391,7 @@ export const DropdownExpanded: React.FC<DropdownExpandedProps> = ({
           <div className="relative shrink-0 size-[16px]">{iconRight}</div>
         ) : (
           <div className="relative shrink-0 size-[16px]" data-placeholder="chevron-icon">
-            [chevron]
+            <MaximizeArrowIcon className="w-4 h-4" />
           </div>
         )}
       </div>
@@ -452,7 +457,7 @@ export const DropdownExpandedWithIcon: React.FC<DropdownExpandedWithIconProps> =
           <div className="relative shrink-0 size-[16px]">{iconRight}</div>
         ) : (
           <div className="relative shrink-0 size-[16px]" data-placeholder="chevron-icon">
-            [chevron]
+            <MaximizeArrowIcon className="w-4 h-4" />
           </div>
         )}
       </div>
@@ -489,7 +494,9 @@ export const DropdownExpandedWithIcon: React.FC<DropdownExpandedWithIconProps> =
 };
 
 // Main Dropdown component (simple version)
-export default function Dropdown({ className, text = '{Placeholder}', options = [], value }: DropdownProps) {
+export default function Dropdown({ className, text = '{Placeholder}', options = [], value, dateDropdown = false }: DropdownProps) {
+  const IconComponent = dateDropdown ? CalendarIcon : MaximizeArrowIcon;
+
   return (
     <div className={className || 'relative'}>
       <div
@@ -512,7 +519,7 @@ export default function Dropdown({ className, text = '{Placeholder}', options = 
           </p>
         </div>
         <div className="relative shrink-0 size-[16px]">
-          [dropdown-chevron-icon]
+          <IconComponent className="w-4 h-4" />
         </div>
       </div>
     </div>

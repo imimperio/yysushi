@@ -63,9 +63,6 @@ export default function Textarea({
             {/* [icon-left-default] */}
           </div>
         )}
-            {/* Icon placeholder */}
-          </div>
-        )}
         {isActiveOrError && (
           <div
             className={`absolute bottom-[-1px] h-[2px] left-[-1px] right-[-1px] ${
@@ -77,9 +74,6 @@ export default function Textarea({
         {isActiveOrError && leftIcon && (
           <div className="h-full relative shrink-0 w-[var(--spacing-16)]" data-name="icon left">
             {/* [icon-left-active] */}
-          </div>
-        )}
-            {/* Icon placeholder */}
           </div>
         )}
         {value && (
@@ -105,9 +99,6 @@ export default function Textarea({
         {isNotValueAndIsViewOnlyOrDisable && leftIcon && (
           <div className="h-full relative shrink-0 w-[var(--spacing-16)]" data-name="icon left">
             {/* [icon-left-disabled] */}
-          </div>
-        )}
-            {/* Icon placeholder */}
           </div>
         )}
         {isNotValueAndIsViewOnlyOrDisable && (
